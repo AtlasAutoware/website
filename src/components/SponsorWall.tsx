@@ -94,6 +94,17 @@ function WomansClubBadge() {
   );
 }
 
+/** Type-only stand-in for the CMU DRIVE Lab, which has not sent a logo file. */
+function DriveLabBadge() {
+  return (
+    <div className="aa-foundation-badge" aria-hidden="true">
+      <span className="aa-foundation-badge__mono">DRIVE</span>
+      <span className="aa-foundation-badge__rule" />
+      <span className="aa-foundation-badge__sub">Lab · Carnegie Mellon</span>
+    </div>
+  );
+}
+
 /**
  * The sponsor wall. Add a sponsor here once (logo file in src/assets/sponsors/) and it
  * shows up on both the home page and the donate page.
@@ -144,6 +155,16 @@ const sponsorGroups: SponsorGroup[] = [
         name: "Novateur Research Solutions",
         logo: novateurLogo,
         href: "https://novateur.ai/",
+        tag: HARDWARE,
+      },
+      {
+        // Dr. John Dolan's Driverless Intelligent Vehicles Lab at Carnegie Mellon: donated three
+        // GPU servers (two with 2x NVIDIA Titan Xp) for model training, picked up 15 November
+        // 2026. Dr. Dolan asked that the donation be credited to the DRIVE Lab. No logo file,
+        // so a type-only badge stands in.
+        name: "DRIVE Lab, Carnegie Mellon University",
+        badge: <DriveLabBadge />,
+        href: "https://drive-lab-cmu.github.io/",
         tag: HARDWARE,
       },
     ],
