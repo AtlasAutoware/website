@@ -340,6 +340,8 @@ const sponsorGroups: SponsorGroup[] = [
     sponsors: [
       // Personal gift by PayPal through the donate page, November 2026.
       { name: "Jenny Kay" },
+      // Personal gift by PayPal, 30 November 2026.
+      { name: "Vinay Pande" },
     ],
   },
 ];
