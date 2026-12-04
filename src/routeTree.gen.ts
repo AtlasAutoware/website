@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CarV2RouteImport } from './routes/car-v2'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as NondiscriminationRouteImport } from './routes/nondiscrimination'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -37,6 +38,11 @@ const CarV2Route = CarV2RouteImport.update({
 const DonateRoute = DonateRouteImport.update({
   id: '/donate',
   path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeRoute = HomeRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/car-v2': typeof CarV2Route
   '/donate': typeof DonateRoute
+  '/events': typeof EventsRoute
   '/home': typeof HomeRoute
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/car-v2': typeof CarV2Route
   '/donate': typeof DonateRoute
+  '/events': typeof EventsRoute
   '/home': typeof HomeRoute
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/car-v2': typeof CarV2Route
   '/donate': typeof DonateRoute
+  '/events': typeof EventsRoute
   '/home': typeof HomeRoute
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/car-v2'
     | '/donate'
+    | '/events'
     | '/home'
     | '/nondiscrimination'
     | '/privacy'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/car-v2'
     | '/donate'
+    | '/events'
     | '/home'
     | '/nondiscrimination'
     | '/privacy'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/car-v2'
     | '/donate'
+    | '/events'
     | '/home'
     | '/nondiscrimination'
     | '/privacy'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CarV2Route: typeof CarV2Route
   DonateRoute: typeof DonateRoute
+  EventsRoute: typeof EventsRoute
   HomeRoute: typeof HomeRoute
   NondiscriminationRoute: typeof NondiscriminationRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/donate'
       fullPath: '/donate'
       preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CarV2Route: CarV2Route,
   DonateRoute: DonateRoute,
+  EventsRoute: EventsRoute,
   HomeRoute: HomeRoute,
   NondiscriminationRoute: NondiscriminationRoute,
   PrivacyRoute: PrivacyRoute,

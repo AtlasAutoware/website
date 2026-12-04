@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Home", to: "/" },
   { label: "Car one", to: "/the-car" },
   { label: "Car two", to: "/car-v2" },
+  { label: "Events", to: "/events" },
   { label: "About", to: "/about" },
 ] as const;
 
