@@ -5,6 +5,7 @@ import { Mark } from "@/components/Mark";
 const LINKS = [
   { label: "The car", to: "/the-car" },
   { label: "The rebuild", to: "/car-v2" },
+  { label: "The team", to: "/team" },
   { label: "Events", to: "/events" },
   { label: "About", to: "/about" },
 ] as const;

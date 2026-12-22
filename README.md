@@ -36,6 +36,7 @@ A push to `main` publishes the site: Cloudflare Workers builds it in about four 
 - `src/lib/site.ts`: the president's name, the links, and `NOW`, the few sentences about what the car
   can do today. Change `NOW` when the lidar and camera go back on.
 - `src/lib/season.ts`: this season's goal and how much has come in.
+- `src/lib/team.ts`: the names on /team. Nobody goes up until they have said yes.
 - `src/components/SponsorWall.tsx`: the sponsors. Put the logo as it came in `src/assets/sponsors/`,
   and a trimmed copy with no margin, about 500 px wide, in `src/assets/wall/`.
 

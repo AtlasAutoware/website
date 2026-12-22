@@ -77,8 +77,12 @@ function AboutPage() {
                 TJHSST.
               </p>
               <p>
-                The club is open to any TJHSST student. There is no permanent loop track at school
-                yet, so we plan our track work at a George Mason University lab.
+                The club is{" "}
+                <a href={JOIN_URL} className="aa-link" rel="noopener noreferrer">
+                  open to any TJHSST student
+                </a>
+                . There is no permanent loop track at school yet, so we plan our track work at a
+                George Mason University lab.
               </p>
             </div>
           </div>
@@ -102,19 +106,12 @@ function AboutPage() {
 
         <section className="aa-sec aa-red">
           <div className="aa-wrap stack">
-            <h2 className="aa-head">
-              Any TJ student
-              <Br />
-              can join.
-            </h2>
-            <p className="aa-lead">
-              Wednesdays, 8th period, B block. Nobody is paid, and older members teach newer ones.
-              You’d work with KiCad, ROS 2, Python and C++, a soldering station and a 3D printer.
-            </p>
+            <h2 className="aa-head">Who does what.</h2>
+            <p className="aa-lead">The people who build the car, and what each of them does.</p>
             <div className="aa-actions">
-              <a href={JOIN_URL} className="aa-btn" rel="noopener noreferrer">
-                Join the team
-              </a>
+              <Link to="/team" className="aa-btn">
+                See the team
+              </Link>
             </div>
           </div>
         </section>

@@ -2326,3 +2326,218 @@
     margin-top: 44px;
   }
 }
+
+/* ── The team ─────────────────────────────────────── */
+
+.decal {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: max-content;
+  font-weight: 800;
+  font-stretch: var(--wide, 125%);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.decal__line {
+  position: relative;
+  display: block;
+  width: max-content;
+}
+.decal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.decal text {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.decal text,
+.decal rect {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.decal__text {
+  position: relative;
+  z-index: 1;
+}
+.decal--named .decal__text {
+  color: var(--ink);
+}
+.decal--two {
+  display: none;
+}
+
+.decals {
+  --d: min(5.28vw, 93px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px min(4.17vw, 73px);
+  margin-top: 72px;
+}
+.decals[data-size="m"] {
+  --d: min(4.3vw, 76px);
+}
+.decals[data-size="s"] {
+  --d: min(3.6vw, 64px);
+}
+.decals li {
+  width: min-content;
+}
+.decals .decal {
+  font-size: var(--d);
+}
+.decals p {
+  margin-top: 32px;
+  min-width: min(16vw, 281px);
+  line-height: 24px;
+}
+.decals__photo {
+  width: min(16vw, 281px);
+  aspect-ratio: 1;
+  margin-bottom: 28px;
+  object-fit: cover;
+}
+.team__note {
+  margin-top: 72px;
+  max-width: 660px;
+}
+
+.graduated {
+  margin-top: 56px;
+  align-items: end;
+}
+.graduated ul {
+  grid-column: 1 / 8;
+}
+.graduated li {
+  line-height: 1.12;
+}
+.graduated > div {
+  grid-column: 8 / 13;
+}
+.graduated p + p {
+  margin-top: 14px;
+}
+
+.yourname {
+  padding-top: 120px;
+  padding-bottom: 20px;
+  overflow: clip;
+  container-type: inline-size;
+}
+.yourname__cols {
+  align-items: end;
+  margin-top: 28px;
+}
+.yourname__cols > div:first-child {
+  grid-column: 1 / 7;
+}
+.yourname__cols .aa-btn {
+  margin-top: 28px;
+}
+.yourname__field {
+  grid-column: 8 / 13;
+}
+.yourname__field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 650;
+}
+.yourname__field input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 20px;
+}
+.yourname__field input:focus-visible {
+  outline-color: var(--ink);
+}
+.yourname__field p {
+  margin-top: 8px;
+}
+.yourname__stage {
+  --w: 100cqw;
+  --at: 46%;
+  position: relative;
+  height: calc(var(--w) * 0.52);
+  margin-top: 16px;
+  overflow: clip;
+}
+.yourname__stage img {
+  position: absolute;
+  left: calc(var(--at) - var(--w) * 0.46);
+  bottom: 0;
+  width: var(--w);
+  height: auto;
+}
+.yourname__stage .decal {
+  position: absolute;
+  left: var(--at);
+  bottom: calc(var(--w) * 0.168);
+  translate: -50% 50%;
+  font-size: min(4.58cqw, 110px);
+}
+
+@media (max-width: 899px) {
+  .decal {
+    font-stretch: var(--narrow, 100%);
+    letter-spacing: -0.02em;
+  }
+  .decal--one {
+    display: none;
+  }
+  .decal--two {
+    display: block;
+  }
+  .decals {
+    --d: clamp(44px, 14.4vw, 96px);
+    gap: 44px 26px;
+    margin-top: 52px;
+  }
+  .decals[data-size="m"] {
+    --d: clamp(38px, 12.3vw, 82px);
+  }
+  .decals[data-size="s"] {
+    --d: clamp(32px, 10.3vw, 68px);
+  }
+  .decals__photo {
+    width: 160px;
+    margin-bottom: 20px;
+  }
+  .decals p {
+    margin-top: 20px;
+    min-width: 124px;
+  }
+  .graduated {
+    margin-top: 32px;
+  }
+  .graduated > div {
+    margin-top: 20px;
+  }
+  .yourname {
+    padding-top: 72px;
+  }
+  .yourname__cols {
+    margin-top: 18px;
+  }
+  .yourname__field {
+    margin-top: 36px;
+  }
+  .yourname__stage {
+    --w: 175cqw;
+    --at: 50%;
+  }
+  .yourname__stage .decal {
+    font-size: 9.2cqw;
+  }
+}

@@ -31,3 +31,6 @@ tmp/
 *.njsproj
 *.sln
 *.sw?
+
+# People on the team page who have not said yes yet. Never commit this.
+*.local.ts

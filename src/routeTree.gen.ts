@@ -18,6 +18,7 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as NondiscriminationRouteImport } from './routes/nondiscrimination'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReservesRouteImport } from './routes/reserves'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as TheCarRouteImport } from './routes/the-car'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const ReservesRoute = ReservesRouteImport.update({
   path: '/reserves',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TheCarRoute = TheCarRouteImport.update({
   id: '/the-car',
   path: '/the-car',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
   '/reserves': typeof ReservesRoute
+  '/team': typeof TeamRoute
   '/the-car': typeof TheCarRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
   '/reserves': typeof ReservesRoute
+  '/team': typeof TeamRoute
   '/the-car': typeof TheCarRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
   '/reserves': typeof ReservesRoute
+  '/team': typeof TeamRoute
   '/the-car': typeof TheCarRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/nondiscrimination'
     | '/privacy'
     | '/reserves'
+    | '/team'
     | '/the-car'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/nondiscrimination'
     | '/privacy'
     | '/reserves'
+    | '/team'
     | '/the-car'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/nondiscrimination'
     | '/privacy'
     | '/reserves'
+    | '/team'
     | '/the-car'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   NondiscriminationRoute: typeof NondiscriminationRoute
   PrivacyRoute: typeof PrivacyRoute
   ReservesRoute: typeof ReservesRoute
+  TeamRoute: typeof TeamRoute
   TheCarRoute: typeof TheCarRoute
 }
 
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReservesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/the-car': {
       id: '/the-car'
       path: '/the-car'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   NondiscriminationRoute: NondiscriminationRoute,
   PrivacyRoute: PrivacyRoute,
   ReservesRoute: ReservesRoute,
+  TeamRoute: TeamRoute,
   TheCarRoute: TheCarRoute,
 }
 export const routeTree = rootRouteImport

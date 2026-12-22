@@ -30,6 +30,9 @@ export function Footer() {
               <Link to="/car-v2">The rebuild</Link>
             </li>
             <li>
+              <Link to="/team">The team</Link>
+            </li>
+            <li>
               <Link to="/events">Events</Link>
             </li>
             <li>
