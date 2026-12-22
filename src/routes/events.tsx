@@ -66,12 +66,12 @@ function NextUp({ event }: { event: CalendarEvent }) {
         </>
       }
     >
-      <CalendarLinks />
+      <CalendarLinks slides={slidesFor(event)} />
     </PageTop>
   );
 }
 
-function CalendarLinks() {
+function CalendarLinks({ slides }: { slides?: string | undefined }) {
   return (
     <div className="aa-actions">
       <a href={ADD_TO_GOOGLE_URL} className="aa-btn" {...EXT}>
@@ -80,6 +80,11 @@ function CalendarLinks() {
       <a href={SUBSCRIBE_URL} className="aa-link aa-link--strong">
         Subscribe with iCal
       </a>
+      {slides ? (
+        <a href={slides} className="aa-link aa-link--strong" {...EXT}>
+          See the slides
+        </a>
+      ) : null}
     </div>
   );
 }
