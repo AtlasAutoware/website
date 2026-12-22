@@ -204,7 +204,7 @@ function AboutPage() {
               in Fairfax, Virginia.
             </>
           }
-          lead="It was founded by Manav Gagvani and Adi Desai and incorporated in Virginia in August 2022. Its president is Eshan Iyer, a TJHSST senior. At Thomas Jefferson High School for Science and Technology our work runs through the Computer Systems Research Lab and the TJ Self-Driving Cars club. No one is paid."
+          lead="It was founded by Manav Gagvani and Adi Desai and incorporated in Virginia in August 2022. Its president is Eshan Gillani. At Thomas Jefferson High School for Science and Technology our work runs through the Computer Systems Research Lab and the TJ Self-Driving Cars club. No one is paid."
         />
 
         {/* Inverted ledger: governance facts fill the side column beside the org drawing. */}

@@ -5,7 +5,7 @@ import { Box, Drawing, Note, TitleBlock, Wire } from "./parts";
  * Drawing 5 (AA-D05): how Atlas Autoware fits together.
  * - TJHSST school program: the Computer Systems Research Lab (CSRL) and the TJ Self-Driving Cars club,
  *   which has a faculty sponsor (not named).
- * - Manav Gagvani and Adi Desai founded Atlas Autoware, a 501(c)(3). Eshan Iyer is its president.
+ * - Manav Gagvani and Adi Desai founded Atlas Autoware, a 501(c)(3). Eshan Gillani is its president (board consent of Dec 21, 2026).
  * - George Mason University is the lab sponsor; track work is planned at a GMU lab.
  * - Sponsors and donors: the sponsor wall count (SPONSOR_COUNT in SponsorWall.tsx); cash and donated hardware.
  * - Car two's circuit boards are funded by Post 28's gift and funds on hand.
@@ -21,7 +21,7 @@ export function OrgDiagram({ className }: { className?: string }) {
         w: 736,
         h: 420,
         desc:
-          "Diagram. Manav Gagvani and Adi Desai, the founders, founded Atlas Autoware, a 501(c)(3) nonprofit whose president is Eshan Iyer, drawn in red. " +
+          "Diagram. Manav Gagvani and Adi Desai, the founders, founded Atlas Autoware, a 501(c)(3) nonprofit whose president is Eshan Gillani, drawn in red. " +
           "At TJHSST, the school program is the Computer Systems Research Lab (CSRL) and the TJ Self-Driving Cars club, which has a faculty sponsor; it connects to Atlas Autoware. " +
           "Atlas Autoware plans track work at a lab of George Mason University, its lab sponsor. Sponsors and donors, 36 on the sponsor wall, give cash and donated hardware. " +
           "Car two's circuit boards are funded by American Legion Post 28's gift and funds on hand.",
@@ -47,7 +47,7 @@ export function OrgDiagram({ className }: { className?: string }) {
               y={128}
               w={160}
               title={["Atlas Autoware"]}
-              sub={["501(c)(3) nonprofit", "Eshan Iyer, president"]}
+              sub={["501(c)(3) nonprofit", "Eshan Gillani, president"]}
               accent
             />
             <Box x={312} y={300} w={160} title={["Car two's", "circuit boards"]} />
@@ -130,7 +130,7 @@ export function OrgDiagram({ className }: { className?: string }) {
       narrow={{
         w: 360,
         h: 670,
-        desc: "The same diagram stacked vertically: the founders, Manav Gagvani and Adi Desai, at the top, founding Atlas Autoware, whose president is Eshan Iyer; the TJHSST school program with the CSRL and the club; Atlas Autoware in red; George Mason University and the sponsors and donors below it; and car two's circuit boards, funded by Post 28's gift and funds on hand, at the bottom.",
+        desc: "The same diagram stacked vertically: the founders, Manav Gagvani and Adi Desai, at the top, founding Atlas Autoware, whose president is Eshan Gillani; the TJHSST school program with the CSRL and the club; Atlas Autoware in red; George Mason University and the sponsors and donors below it; and car two's circuit boards, funded by Post 28's gift and funds on hand, at the bottom.",
         children: (
           <>
             <Box x={96} y={16} w={168} title={["Manav Gagvani", "Adi Desai"]} sub={["founders"]} />
@@ -151,7 +151,7 @@ export function OrgDiagram({ className }: { className?: string }) {
               y={264}
               w={168}
               title={["Atlas Autoware"]}
-              sub={["501(c)(3) nonprofit", "Eshan Iyer, president"]}
+              sub={["501(c)(3) nonprofit", "Eshan Gillani, president"]}
               accent
             />
             <Box
