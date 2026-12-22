@@ -56,7 +56,7 @@ const PROGRAM = [
   },
   {
     term: "TJ Self-Driving Cars club",
-    body: "The club at TJHSST through which members work on the cars. Eshan Iyer is its president.",
+    body: "The club at TJHSST through which members work on the cars. Eshan Gillani is its president.",
   },
   {
     term: "George Mason University",
