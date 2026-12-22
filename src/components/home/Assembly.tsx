@@ -1,99 +1,70 @@
-import { useEffect, useRef, useState } from "react";
-import parts from "@/assets/car/parts.json";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+import data from "@/assets/car/asm.json";
+import ground from "@/assets/car/asm-ground.webp";
+import { type AssemblyPlayer, createPlayer, layerUrl, PART_COUNT } from "./assembly-gl";
 import { NOW } from "@/lib/site";
 
 /*
- * The car comes apart, then the visitor puts it back together by scrolling.
+ * The car comes apart, then each caption puts the next part back.
  *
- * Every picture here was rendered from one fixed camera with no perspective, so a part that is
- * lifted off the car is the same picture moved straight up. "Loose" parts are drawn once and moved
- * with a transform; "bases" are the car after each step, with the real contact shadows in place.
- * When a part touches down the next base fades in under it and the loose copy goes away.
+ * Scrolling only decides which parts should be on. The parts then move on their own clock, one at
+ * a time, so a notchy mouse wheel or a fast flick can't make them stutter or run into each other.
+ * The drawing itself is in assembly-gl.ts. Without WebGL, or with reduced motion, the finished car
+ * is shown and stays put.
  */
-
-const files = import.meta.glob("/src/assets/car/parts/*.webp", {
-  eager: true,
-  import: "default",
-}) as Record<string, string>;
-const url = (name: string, size: "l" | "s") =>
-  Object.entries(files).find(([k]) => k.endsWith(`/${name}-${size}.webp`))?.[1] ?? "";
-
-type Box = { x: number; y: number; w: number; h: number };
-type Loose = Box & {
-  name: string;
-  /** How far the part hangs above its place, as a share of the stage height. */
-  lift: number;
-  /** Sideways drift while it hangs, as shares of the stage width and height. */
-  sx: number;
-  sy: number;
-  /** The caption it lands with, from 1. */
-  step: number;
-};
-type Base = Box & { name: string };
-
-const loose = parts.loose as Loose[];
-const bases = parts.bases as Base[];
-const pct = (n: number) => `${(n * 100).toFixed(3)}%`;
-const box = (b: Box) => ({ left: pct(b.x), top: pct(b.y), width: pct(b.w), height: pct(b.h) });
 
 const STEPS = [
   {
     title: "Start with a truck.",
     text: "A Traxxas Slash, the 1/10-scale radio-control kind. The green can is the motor.",
+    /** How many parts are on the car once this caption is up: motor, battery. */
+    parts: 2,
   },
   {
     title: "Add a plank.",
     text: "The deck is birch plywood, cut on a laser. The brown edge is where it burned.",
+    parts: 3,
   },
   {
     title: "Add a computer.",
     text: "An NVIDIA Jetson Orin Nano Super. It runs on 25 watts, less than an old light bulb.",
+    parts: 4,
   },
   {
     title: "Give it a throttle.",
     text: "The motor controller, a Flipsky FSESC 6.7 Pro, turns the computer’s orders into power for the motor.",
+    parts: 6,
   },
   {
     title: "Wire it up.",
     text: "This is the untidy part. In the rebuild, one circuit board that students solder by hand feeds the computer, the sensors and the steering from a single battery.",
+    parts: 7,
   },
   {
     title: "Let it see.",
     text: `The camera looks ahead. The lidar looks all the way round, ten times a second. ${NOW.sensors}`,
+    parts: PART_COUNT,
   },
 ];
 
-const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-const smooth = (v: number) => v * v * (3 - 2 * v);
-
-function Part({ name, b, className = "" }: { name: string; b: Box; className?: string }) {
-  return (
-    <img
-      src={url(name, "s")}
-      srcSet={`${url(name, "s")} 800w, ${url(name, "l")} 1600w`}
-      // Widths are those of the whole stage the part was cut from, not of the file itself.
-      sizes="(max-width: 899px) 110vw, 58vw"
-      alt=""
-      decoding="async"
-      className={className}
-      style={box(b)}
-      data-part={name}
-      draggable={false}
-    />
-  );
-}
+const pct = (n: number) => `${(n * 100).toFixed(3)}%`;
+const box = ([x, y, w, h]: number[]): CSSProperties => ({
+  left: pct(x),
+  top: pct(y),
+  width: pct(w),
+  height: pct(h),
+});
 
 export function Assembly() {
   const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
   const [near, setNear] = useState(false);
-  const [still, setStill] = useState(false);
+  const [live, setLive] = useState(false);
 
   // Load the pictures when the section is about a screen and a half away.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setStill(true);
     const io = new IntersectionObserver(
       (e) => {
         if (e.some((x) => x.isIntersecting)) {
@@ -109,89 +80,98 @@ export function Assembly() {
 
   useEffect(() => {
     const el = root.current;
-    const st = stage.current;
-    if (!el || !st || !near || still) return;
-    const imgs = new Map<string, HTMLImageElement>();
-    st.querySelectorAll<HTMLImageElement>("[data-part]").forEach((i) => {
-      imgs.set(i.dataset.part ?? "", i);
-      i.decode?.().catch(() => {});
-    });
+    const cv = canvas.current;
+    if (!el || !cv || !near) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const blocks = [...el.querySelectorAll<HTMLElement>(".asm__block")];
-    let frame = 0;
-    let shown = -1;
+    const phone = window.matchMedia("(max-width: 899px)");
+    let player: AssemblyPlayer | null = null;
+    let stopped = false;
     let on = false;
-    // Lift of every part, eased toward where the scroll says it should be.
-    const at = new Float32Array(loose.length).fill(0);
-    let settled = false;
+    let frame = 0;
+    let last = 0;
+    let q = PART_COUNT;
+    let goal = PART_COUNT;
+    // On a phone the stage is short: hang the parts a little lower, clear of the header.
+    const draw = () => player?.draw(q, phone.matches ? 0.88 : 1);
 
-    const targets = () => {
+    /** How many parts should be on the car at this point of the page. */
+    const aim = () => {
       const vh = window.innerHeight;
-      const open = clamp((64 - el.getBoundingClientRect().top) / (vh * 0.35));
-      const land = blocks.map((b) => {
-        const t = b.getBoundingClientRect().top / vh;
-        return clamp((0.75 - t) / 0.45);
+      if (el.getBoundingClientRect().top > vh * 0.35) return PART_COUNT;
+      const line = vh * (phone.matches ? 0.86 : 0.64);
+      let n = 0;
+      blocks.forEach((b, i) => {
+        if (b.getBoundingClientRect().top < line) n = STEPS[i].parts;
       });
-      return loose.map((p) => smooth(open) * (1 - smooth(land[p.step - 1] ?? 0)));
+      return n;
     };
-
-    const paint = () => {
-      const want = targets();
-      let moving = false;
-      loose.forEach((p, i) => {
-        const d = want[i] - at[i];
-        if (Math.abs(d) > 0.0004) {
-          at[i] += settled ? d * 0.24 : d;
-          moving = true;
-        } else at[i] = want[i];
-      });
-      settled = true;
-      const H = st.clientHeight;
-      const W = st.clientWidth;
-      // How many steps are finished: the first step with a part still in the air stops the count.
-      let done = STEPS.length;
-      loose.forEach((p, i) => {
-        if (at[i] > 0.004) done = Math.min(done, p.step - 1);
-      });
-      if (done !== shown) {
-        shown = done;
-        bases.forEach((b, k) => imgs.get(b.name)?.classList.toggle("is-on", k <= done));
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      const d = goal - q;
+      const speed = Math.min(8, Math.max(1.55, Math.abs(d) * 2));
+      q = Math.abs(d) <= speed * dt ? goal : q + Math.sign(d) * speed * dt;
+      draw();
+      frame = q === goal ? 0 : requestAnimationFrame(tick);
+    };
+    const go = () => {
+      if (!player) return;
+      goal = aim();
+      if (!on) {
+        // Nobody is looking: just be there already.
+        cancelAnimationFrame(frame);
+        frame = 0;
+        if (q !== goal) {
+          q = goal;
+          draw();
+        }
+      } else if (!frame && q !== goal) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
       }
-      loose.forEach((p, i) => {
-        const img = imgs.get(p.name);
-        if (!img) return;
-        // The loose picture is drawn where the part hangs, so "seated" is a move down.
-        const dx = at[i] * p.sx * W;
-        const dy = ((1 - at[i]) * p.lift + at[i] * p.sy) * H;
-        img.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
-        img.classList.toggle("is-off", p.step <= done);
-      });
-      frame = on && moving ? requestAnimationFrame(paint) : 0;
     };
-    const kick = () => {
-      if (on && !frame) frame = requestAnimationFrame(paint);
+    const resize = () => {
+      player?.resize();
+      draw();
+      go();
+    };
+    const lost = () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      player = null;
+      setLive(false);
     };
     const io = new IntersectionObserver((e) => {
-      on = e.some((x) => x.isIntersecting);
-      kick();
+      on = e[e.length - 1].isIntersecting;
+      go();
     });
-    io.observe(el);
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick);
-    paint();
+
+    const wide = cv.clientWidth * (window.devicePixelRatio || 1);
+    createPlayer(cv, wide > 1000 ? "l" : "s", () => stopped).then((p) => {
+      if (!p || stopped) return p?.destroy();
+      player = p;
+      draw();
+      setLive(true);
+      io.observe(el);
+    });
+    cv.addEventListener("webglcontextlost", lost);
+    window.addEventListener("scroll", go, { passive: true });
+    window.addEventListener("resize", resize);
     return () => {
+      stopped = true;
       io.disconnect();
-      window.removeEventListener("scroll", kick);
-      window.removeEventListener("resize", kick);
+      cv.removeEventListener("webglcontextlost", lost);
+      window.removeEventListener("scroll", go);
+      window.removeEventListener("resize", resize);
       cancelAnimationFrame(frame);
+      player?.destroy();
     };
-  }, [near, still]);
+  }, [near]);
 
   return (
-    <section
-      ref={root}
-      className={`asm aa-red ${still ? "asm--still" : ""}`}
-      aria-label="How the car goes together"
-    >
+    <section ref={root} className="asm aa-red" aria-label="How the car goes together">
       <div className="aa-wrap asm__cols">
         <div className="asm__text">
           <div className="asm__intro">
@@ -207,30 +187,24 @@ export function Assembly() {
         </div>
         <div className="asm__pin">
           <div
-            ref={stage}
             className="asm__stage"
             role="img"
             aria-label="Render of the car in layers: the truck, its plywood deck, the computer, the motor controller, the wiring, and the lidar and camera."
           >
             {near ? (
               <>
+                <img src={ground} alt="" style={box(data.ground)} />
                 <img
-                  src={url("ground", "s")}
+                  src={layerUrl(`b${PART_COUNT}`, "s")}
+                  srcSet={`${layerUrl(`b${PART_COUNT}`, "s")} 800w, ${layerUrl(`b${PART_COUNT}`, "l")} 1600w`}
+                  // Widths are those of the whole stage the picture was cut from.
+                  sizes="(max-width: 899px) 110vw, 58vw"
                   alt=""
-                  className="asm__ground"
-                  style={box(parts.ground)}
+                  decoding="async"
+                  draggable={false}
+                  style={{ ...box(data.base), visibility: live ? "hidden" : undefined }}
                 />
-                {bases.map((b, i) => (
-                  <Part
-                    key={b.name}
-                    name={b.name}
-                    b={b}
-                    className={`asm__base${i === 0 ? " is-on" : ""}`}
-                  />
-                ))}
-                {loose.map((p) => (
-                  <Part key={p.name} name={p.name} b={p} className="asm__loose" />
-                ))}
+                <canvas ref={canvas} style={{ visibility: live ? undefined : "hidden" }} />
               </>
             ) : null}
           </div>

@@ -693,22 +693,12 @@
 }
 .asm__stage img {
   position: absolute;
-  will-change: transform;
 }
-.asm__stage .asm__ground {
-  will-change: auto;
-}
-.asm__stage .asm__base {
-  opacity: 0;
-  transition: opacity 120ms linear;
-  will-change: opacity;
-}
-.asm__stage .asm__base.is-on {
-  opacity: 1;
-}
-.asm__stage .asm__loose.is-off {
-  visibility: hidden;
-  transition: visibility 0s 130ms;
+.asm__stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .asm__note {
   position: absolute;
