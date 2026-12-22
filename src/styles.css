@@ -1823,19 +1823,70 @@
 }
 .slides {
   margin-top: 40px;
-  columns: 2;
-  column-gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
 }
-.slides li {
-  break-inside: avoid;
-  padding-block: 9px;
-  font-size: 20px;
-  line-height: 28px;
+/* each one is the cover of its deck: the picture, with the title set over it in real text */
+.slides a {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  background: var(--red);
+  overflow: hidden;
+}
+.slides img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-origin: 78% 78%;
+}
+.slides span {
+  position: absolute;
+  inset: 4.2cqw auto auto 4.8cqw;
+  color: var(--white);
+  font-weight: 800;
+  font-size: 6cqw;
+  line-height: 1.04;
+  white-space: pre;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .slides a:hover img {
+    scale: 1.06;
+  }
 }
 @media (max-width: 899px) {
   .slides {
     margin-top: 28px;
-    columns: 1;
+  }
+}
+/* on a phone the covers go two across, with the titles under them */
+@media (max-width: 599px) {
+  .slides {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+  }
+  .slides a {
+    container-type: normal;
+    aspect-ratio: auto;
+    background: none;
+  }
+  .slides img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .slides span {
+    position: static;
+    display: block;
+    margin-top: 8px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    white-space: normal;
   }
 }
 .month {

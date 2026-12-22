@@ -5,7 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Br, PageTop } from "@/components/PageTop";
 import { CONTACT_EMAIL, pageHead } from "@/lib/meta";
-import { slidesFor, TALKS } from "@/lib/talks";
+import { slidesFor, slidesUrl, TALKS } from "@/lib/talks";
 import {
   ADD_TO_GOOGLE_URL,
   EMBED_URL,
@@ -19,6 +19,11 @@ import {
   type CalendarEvent,
 } from "@/lib/events";
 import { EXT } from "@/lib/site";
+
+const covers = import.meta.glob("/src/assets/talks/*.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
 
 /** Reads the public Google Calendar feed on the server; never throws (falls back to the snapshot). */
 const getEvents = createServerFn({ method: "GET" }).handler(() => loadEvents());
@@ -190,17 +195,27 @@ function EventsPage() {
             <div className="aa-wrap">
               <h2 className="aa-head">All the slides.</h2>
               <p className="aa-lead slides__lead">
-                One deck for every talk this school year. Use them for your own club if they help.
+                One deck for every talk this school year. Spring dates can still move. Use them for
+                your own club if they help.
               </p>
               <ul className="slides">
                 {TALKS.map((t) => (
-                  <li key={t.slides}>
-                    <a href={t.slides} className="aa-link" {...EXT}>
-                      {t.title}
+                  <li key={t.n}>
+                    <a href={slidesUrl(t)} {...EXT}>
+                      <img
+                        src={covers[`/src/assets/talks/${t.n}.webp`]}
+                        alt=""
+                        width={800}
+                        height={450}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span>{t.cover ?? t.title}</span>
                     </a>
                   </li>
                 ))}
               </ul>
+              <p className="dates__note">The covers are renders.</p>
             </div>
           </section>
         ) : null}
