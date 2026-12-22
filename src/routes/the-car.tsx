@@ -206,7 +206,7 @@ function TheCarPage() {
               so far.
             </h2>
             {/* Wording verified by the team (Oct 2026): keep the two results exact. */}
-            <p className="aa-lead">8th at IGVC 2022, against college teams.</p>
+            <p className="aa-lead">8th at the virtual IGVC in 2022, against college teams.</p>
             <p className="aa-lead">
               IEEE IV 2026 in Detroit: a hardware failure stopped the car before the finish, our
               first DNF.

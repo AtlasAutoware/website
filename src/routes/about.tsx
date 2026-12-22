@@ -24,7 +24,7 @@ const SO_FAR = [
     text: "Manav Gagvani and Adi Desai start Atlas Autoware. The IRS grants its nonprofit status the same month.",
   },
   // Wording verified by the team (Oct 2026): keep it exact.
-  { date: "2022", label: "2022", text: "8th at IGVC. Against college teams." },
+  { date: "2022", label: "2022", text: "8th at the virtual IGVC. Against college teams." },
   { date: "2024", label: "2024", text: "The car follows a hallway wall." },
   // Wording verified by the team (Oct 2026): keep the sentence exact.
   {
