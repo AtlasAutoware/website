@@ -1,23 +1,23 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Nav } from "@/components/Nav";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
+import { EyesVideo } from "@/components/EyesVideo";
 import { Footer } from "@/components/Footer";
-import { PageHead, Row } from "@/components/Ledger";
-import { Figure } from "@/components/Figure";
-import { SpecTable } from "@/components/SpecTable";
-import { Notes } from "@/components/Notes";
-import { DefList } from "@/components/DefList";
-import { CarOneElevation } from "@/components/drawings/CarOneElevation";
-import { DrivePipeline } from "@/components/drawings/DrivePipeline";
+import { Lidar } from "@/components/Lidar";
+import { Nav } from "@/components/Nav";
+import { Br } from "@/components/PageTop";
 import { pageHead } from "@/lib/meta";
-
-import carPhoto from "@/assets/atlas-car-lab.webp";
+import rearL from "@/assets/car/rear-l.webp";
+import rearS from "@/assets/car/rear-s.webp";
+import sideL from "@/assets/car/side-l.webp";
+import sideS from "@/assets/car/side-s.webp";
 
 export const Route = createFileRoute("/the-car")({
   head: () =>
     pageHead({
       path: "/the-car",
-      title: "Car one: a Traxxas Slash on a Jetson Orin Nano Super",
-      description: "Parts, software, on-car timings and races for our first car.",
+      title: "The car: a 1/10-scale truck that is learning to drive itself",
+      description:
+        "What the car is made of, what its lidar sees, how its driving software scores in simulation, and how it has raced.",
     }),
   component: TheCarPage,
 });
@@ -28,201 +28,197 @@ const PARTS: [string, string][] = [
   ["Motor", "Castle Creations 1415, 2400 Kv, sensored"],
   ["Controller", "Flipsky FSESC 6.7 Pro (VESC 6.06)"],
   ["Steering", "Servo, up to 0.36 rad"],
-  ["Computer", "Jetson Orin Nano Super, 25 W; JetPack 7.2.1, ROS 2 Jazzy"],
+  ["Computer", "NVIDIA Jetson Orin Nano Super, 25 W; JetPack 7.2.1, ROS 2 Jazzy"],
   ["Lidar", "Slamtec RPLIDAR C1: 360°, 10 Hz, 720 bins"],
   ["Camera", "Luxonis OAK-D Pro: RGB stream, 200 Hz IMU"],
   ["Power", "4S 9000 mAh LiPo; UGREEN 20,000 mAh bank for the computer"],
-  ["Wireless", "Its own “AtlasCar” hotspot since 5 Oct 2026"],
+  ["Wireless", "Its own “AtlasCar” hotspot since October 5, 2026"],
 ];
 
-const TIMINGS: string[][] = [
-  ["Learned policy", "ONNX Runtime, CPU, 4 threads", "1.84 ms", "—"],
-  ["Learned policy", "TensorRT FP16", "0.25 ms", "—"],
-  ["YOLOv8n-640 detector", "TensorRT FP16", "5.41 ms", "6.04 ms"],
+/** Share of simulated runs that succeeded, from the September 2026 paper and the October re-run. */
+const SCORES = [
+  { label: "As first tested", value: 0, text: "0%" },
+  { label: "Outputs in the right order", value: 10.2, text: "10.2%" },
+  { label: "Shown a point two meters ahead on the route", value: 88, text: "88%" },
+  { label: "October 5, 2026", value: 92, text: "92.0%" },
 ];
+
+// Where the two axles sit in the side picture, as shares of its width, and the 12-inch ruler
+// between them. The wheelbase is 0.33 m, which is 12.99 inches.
+const AXLE_REAR = 0.28;
+const AXLE_FRONT = 0.72;
 
 function TheCarPage() {
   return (
     <>
       <Nav />
-      <main id="main" className="aa-page">
-        <PageHead
-          title="Car one is a Traxxas Slash running ROS 2 Jazzy on a Jetson Orin Nano Super."
-          lead={
-            <>
-              It carries a Slamtec RPLIDAR C1, a Luxonis OAK-D Pro and a Flipsky FSESC 6.7 Pro. In
-              July and August 2026 we rebuilt it around that motor controller and a sensored motor.
-              Since 5 October it runs its own Wi-Fi hotspot, and we drive it from a browser.
-            </>
-          }
-        />
-
-        <Row variant="split" title="Parts">
-          <Figure
-            n={1}
-            kind="photo"
-            caption="Car one in the lab, with the OAK-D Pro camera and the lidar on top."
-          >
-            <img
-              src={carPhoto}
-              alt="Car one on a lab bench, seen from the front: a Traxxas Slash with a black front bumper and knobby tires, a wooden deck full of wiring, and the OAK-D Pro camera mounted in front of the round RPLIDAR C1 on top."
-              width={1204}
-              height={677}
-              className="block h-auto w-full lg:aspect-[4/3] lg:object-cover lg:object-[45%_50%]"
-            />
-          </Figure>
-          <SpecTable columns={["Part", "Detail"]} caption="As of October 2026" rows={PARTS} />
-        </Row>
-
-        <Row topic variant="wide" title="Where everything sits">
-          <Figure
-            n={2}
-            kind="drawing"
-            caption="Car one from the left side. Wheelbase and wheels to scale. Positions inside the deck are schematic."
-          >
-            <CarOneElevation />
-          </Figure>
-        </Row>
-
-        <Row topic title="Software" meta={["ROS 2 Jazzy", "149 unit tests pass"]}>
-          <p className="aa-prose">
-            A velocity EKF fuses the IMU and wheel odometry at 200 Hz. A raceline MPC plans the
-            line, with automatic emergency braking and an IMU traction governor behind it. Lidar
-            opponent tracking and a YOLOv8 car detector watch for other cars. Today we drive the car
-            with the web pilot, a browser controller with a 250 ms watchdog that returns the car to
-            neutral.
-          </p>
-          <p className="aa-prose mt-6">
-            Our public code is at{" "}
-            <a href="https://github.com/AtlasAutoware" className="aa-link">
-              github.com/AtlasAutoware
-            </a>
-            .
-          </p>
-          <div className="mt-12">
-            <Figure
-              n={3}
-              kind="drawing"
-              caption="How the car is meant to drive. The browser web pilot drives it today. The learned-policy path is dashed because it has run only in simulation. Timings measured on the car's Jetson."
-            >
-              <DrivePipeline />
-            </Figure>
+      <main id="main">
+        <header className="cartop aa-red">
+          <div className="aa-wrap">
+            <h1 className="aa-display">
+              A truck with a
+              <Br />
+              computer on top.
+            </h1>
+            <p className="aa-lead aa-top__lead">
+              Underneath is a Traxxas Slash, a 1/10-scale radio-control truck. The plywood and
+              everything on it, we added.
+            </p>
           </div>
-        </Row>
-
-        <Row
-          topic
-          title="The paper"
-          meta={["23 Sep 2026", "Eshan Iyer", "Results in simulation only"]}
-        >
-          <p className="aa-prose">
-            <cite>
-              AtlasAutoware: Real-Time On-Vehicle Neural Network Inference for Autonomous 1/10-Scale
-              Racing
-            </cite>
-            , Eshan Iyer, TJHSST Computer Systems Research Lab Senior Research, 23 September 2026.
-          </p>
-          <p className="aa-prose mt-6">
-            <strong>
-              Every result from the learned policy below is from simulation. The learned policy has
-              not driven the car on the floor. Wheels-off bench testing is next.
-            </strong>
-          </p>
-          <p className="aa-prose mt-6">
-            The learned policy has about 1.46 million parameters and was distilled from a planning
-            expert. It reads the camera, a bird's-eye image of the lidar scan, the car's own motion
-            and an instruction, and picks a speed and steering angle 10 times a second.
-          </p>
-          <p className="aa-prose mt-6">
-            The paper's main finding came from an audit: the deployed policy's outputs were in the
-            wrong order. As deployed, it scored 0% success and 2.6% route progress. After the fixes,
-            plain behavior cloning reached 10.2% success (95% CI 7.5–13.1) and 67.0% route progress
-            over 3 seeds.
-          </p>
-          <div className="mt-6">
-            <DefList
-              items={[
-                {
-                  term: "25 Sep 2026, 1 seed",
-                  body: "With a route hint, a point 2 m ahead on the planned route: 88% success.",
-                },
-                {
-                  term: "5 Oct 2026, 5 seeds",
-                  body: "92.0% mean success. The best seed reached 99.3% success with 0.7% collisions on the standard simulation set, and 100% on a map it had not seen. With the camera perturbed: 75%.",
-                },
-              ]}
-            />
-          </div>
-          <p className="aa-prose mt-6">
-            The detector has one class, car. We trained it on 4,907 public CC BY 4.0 images plus our
-            own negative frames; it scores mAP50 0.983.
-          </p>
-          <div className="mt-12">
-            <SpecTable
-              stack
-              columns={["Network", "Runtime", "Mean", "p99"]}
-              numericCols={[2, 3]}
-              rows={TIMINGS}
-              caption={
-                <>
-                  Measured on the car's Jetson Orin Nano Super in 25 W mode. The whole stack holds
-                  about 10 Hz (10.08 Hz, periods of 89–104 ms). The learned policy has only driven
-                  in simulation so far.
-                </>
-              }
-            />
-          </div>
-        </Row>
-
-        <Row topic title="Races and what is next">
-          <Notes
-            items={[
-              {
-                date: "2026-11-30",
-                label: "30 Nov 2026",
-                title: "Senior Research Presentation 2",
-              },
-              {
-                date: "2026-11-14",
-                label: "By 14 Nov 2026",
-                title: "The policy runs on the car at up to 0.6 m/s",
-                body: "Wheels-off bench tests come first.",
-              },
-              {
-                date: "2026-10-05",
-                label: "5 Oct 2026",
-                title: "Auto-calibration run",
-                body: "The car calibrated itself on an unattended run down a hallway. The same day it started running its own hotspot.",
-              },
-              {
-                date: "2026-10-05",
-                label: "5–6 Oct 2026",
-                title: "Senior Research Presentation 1",
-                body: "8 of 9 tasks complete.",
-              },
-              {
-                date: "2026-09-23",
-                label: "23 Sep 2026",
-                title: "We declined IROS 2026",
-                body: "We could not fund the trip to the RoboRacer race at IROS 2026 in Pittsburgh, 27–30 September, so we did not go.",
-              },
-              {
-                date: "2026-07",
-                label: "Jul–Aug 2026",
-                title: "Car one rebuilt",
-                body: "We rebuilt it around a VESC motor controller and a sensored motor.",
-              },
-              {
-                // Wording verified by the team (Oct 2026): keep it exact.
-                date: "2026-06-22",
-                label: "22–25 Jun 2026",
-                title: "IEEE IV 2026, Detroit",
-                body: "A hardware failure stopped the car before the finish, our first DNF.",
-              },
-            ]}
+          <img
+            className="cartop__pic"
+            src={rearS}
+            srcSet={`${rearS} 1200w, ${rearL} 2400w`}
+            sizes="(max-width: 899px) 150vw, 84vw"
+            width={2400}
+            height={1400}
+            fetchPriority="high"
+            decoding="async"
+            alt="Render of the car from behind and to the right: the rear cage, the plywood deck, the computer and the motor controller with their wires, and the lidar and camera at the nose."
           />
-          <p className="aa-prose mt-6">Our next competition is in spring 2027.</p>
-        </Row>
+          <p className="aa-wrap aa-small aa-render cartop__note">Render.</p>
+        </header>
+
+        <EyesVideo />
+
+        <Lidar>
+          <h2 className="aa-head">
+            It sees
+            <Br />
+            in circles.
+          </h2>
+          <p className="aa-lead">
+            The lidar on top spins ten times a second. Every turn gives the car 720 distances. This
+            one is slowed down ten times so you can watch.
+          </p>
+          <p className="aa-lead">Move the cone. Whatever is behind it, the car can’t see.</p>
+        </Lidar>
+
+        <section className="aa-sec aa-white">
+          <div className="aa-wrap">
+            <h2 className="aa-head">It used to score zero.</h2>
+            <p className="aa-lead score__lead">
+              When we first checked the driving software properly, it finished none of its simulated
+              runs. Its outputs were in the wrong order. This is how it went from there.
+            </p>
+            <table className="score">
+              <caption className="aa-small">
+                Share of simulated runs that succeeded. All of these are simulations. The software
+                has about 1.46 million parameters.
+              </caption>
+              <thead className="sr-only">
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Runs that succeeded</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SCORES.map((s, i) => (
+                  <tr key={s.label}>
+                    <th scope="row">{s.label}</th>
+                    <td>
+                      <i
+                        aria-hidden="true"
+                        className={i === SCORES.length - 1 ? "is-last" : undefined}
+                        style={{ "--v": s.value } as CSSProperties}
+                      />
+                      <span>{s.text}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="score__paper">
+              The paper:{" "}
+              <cite>
+                AtlasAutoware: Real-Time On-Vehicle Neural Network Inference for Autonomous
+                1/10-Scale Racing
+              </cite>
+              , Eshan Iyer, TJHSST Computer Systems Research Lab, September 23, 2026.
+            </p>
+          </div>
+        </section>
+
+        <section className="size aa-red">
+          <div className="aa-wrap">
+            <h2 className="aa-head">A ruler and an inch.</h2>
+            <p className="aa-lead">
+              That’s the distance between the axles: 13 inches, or 0.33 meters.
+            </p>
+          </div>
+          <div className="size__pic">
+            <img
+              src={sideS}
+              srcSet={`${sideS} 1200w, ${sideL} 2400w`}
+              sizes="(max-width: 899px) 140vw, 84vw"
+              width={2400}
+              height={1000}
+              loading="lazy"
+              decoding="async"
+              alt="Render of the car from its right side, nose to the right."
+            />
+            <div
+              className="size__rule"
+              style={{ left: `${AXLE_REAR * 100}%`, width: `${(AXLE_FRONT - AXLE_REAR) * 100}%` }}
+              role="img"
+              aria-label="A 12-inch ruler from the rear axle, with one more inch marked to reach the front axle."
+            >
+              <span className="size__ticks" />
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => (
+                <b key={n} style={{ left: `${(n / 12.99) * 100}%` }}>
+                  {n}
+                </b>
+              ))}
+              <i />
+              <em>the inch</em>
+            </div>
+          </div>
+          <p className="aa-wrap aa-small aa-render">Render.</p>
+        </section>
+
+        <section className="aa-sec aa-white">
+          <div className="aa-wrap aa-grid two">
+            <h2 className="aa-head">
+              The full
+              <Br />
+              list.
+            </h2>
+            <div className="list">
+              <table className="aa-table">
+                <tbody>
+                  {PARTS.map(([k, v]) => (
+                    <tr key={k}>
+                      <th scope="row">{k}</th>
+                      <td>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="aa-sec aa-red">
+          <div className="aa-wrap stack">
+            <h2 className="aa-head">
+              Two competitions
+              <Br />
+              so far.
+            </h2>
+            {/* Wording verified by the team (Oct 2026): keep the two results exact. */}
+            <p className="aa-lead">8th at IGVC 2022, against college teams.</p>
+            <p className="aa-lead">
+              IEEE IV 2026 in Detroit: a hardware failure stopped the car before the finish, our
+              first DNF.
+            </p>
+            <p className="aa-lead">The next one is in spring 2027.</p>
+            <div className="aa-actions">
+              <Link to="/donate" className="aa-btn">
+                Help us get there
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

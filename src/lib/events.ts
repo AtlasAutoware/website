@@ -207,34 +207,38 @@ export async function loadEvents(): Promise<EventsFeed> {
 
 /* ---------- Formatting shared by the page ---------- */
 
-const dayFmt = new Intl.DateTimeFormat("en-US", {
-  timeZone: TIME_ZONE,
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-});
-const yearFmt = new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, year: "numeric" });
 const timeFmt = new Intl.DateTimeFormat("en-US", {
   timeZone: TIME_ZONE,
   hour: "numeric",
   minute: "2-digit",
 });
 
-/** "Wed 9 Dec" (plus the year when it isn't the current one). */
-export function dayLabel(event: CalendarEvent, now = new Date()): string {
-  const date = event.allDay ? new Date(`${event.start}T12:00:00Z`) : new Date(event.start);
-  const parts = dayFmt.formatToParts(date);
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-  const label = `${get("weekday")} ${get("day")} ${get("month")}`;
-  const year = yearFmt.format(date);
-  return year === yearFmt.format(now) ? label : `${label} ${year}`;
+/** Midday UTC keeps an all-day event on its own date in every US time zone. */
+const instant = (event: CalendarEvent) =>
+  event.allDay ? new Date(`${event.start}T17:00:00Z`) : new Date(event.start);
+
+const part = (event: CalendarEvent, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, ...options }).format(instant(event));
+
+/** "January 6", plus the year only when it isn't the current one or the next few months. */
+export function shortDay(event: CalendarEvent, now = new Date()): string {
+  const far = instant(event).getTime() - now.getTime() > 300 * 24 * 3600 * 1000;
+  return part(event, { month: "long", day: "numeric", ...(far ? { year: "numeric" } : {}) });
 }
 
-/** "3:20 to 4:00 PM ET", or "All day". */
+/** ["Wednesday", "January 6"] */
+export function longDay(event: CalendarEvent, now = new Date()): [string, string] {
+  return [part(event, { weekday: "long" }), shortDay(event, now)];
+}
+
+/** The title without the "8B talk:" the calendar uses to tell events apart. */
+export const plainTitle = (event: CalendarEvent) => event.title.replace(/^8B talk:\s*/i, "");
+
+/** "3:20 to 4:00 PM", or "All day". The page says once that times are Eastern. */
 export function timeLabel(event: CalendarEvent): string {
   if (event.allDay) return "All day";
   const start = timeFmt.format(new Date(event.start));
   const end = timeFmt.format(new Date(event.end));
   const sameHalf = start.slice(-2) === end.slice(-2);
-  return `${sameHalf ? start.slice(0, -3) : start} to ${end} ET`;
+  return `${sameHalf ? start.slice(0, -3) : start} to ${end}`;
 }

@@ -1,67 +1,61 @@
-import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Row } from "@/components/Ledger";
-import { POST28, Post28Badge } from "@/components/Post28";
+import { POST28 } from "@/lib/post28";
 
-import gmuLogo from "@/assets/sponsors/gmu.png";
-import sickLogo from "@/assets/Sickimg.png";
-import atlasGcLogo from "@/assets/atlas-gc.png";
-import segmentsAiLogo from "@/assets/segments-ai-white.png";
-import thundercatLogo from "@/assets/sponsors/thundercat.png";
-import vspeLogo from "@/assets/sponsors/vspe.png";
-import fleursDaveLogo from "@/assets/fleurs-dave.png";
-import rabLogo from "@/assets/rab.png";
-import bachtorockLogo from "@/assets/bachtorock.png";
-import allgoLogo from "@/assets/AllgoRhythm_img.png";
-import meanWellLogo from "@/assets/sponsors/mean-well.png";
+import gmuLogo from "@/assets/wall/gmu.webp";
+import sickLogo from "@/assets/wall/sick.webp";
+import atlasGcLogo from "@/assets/wall/atlas-gc.webp";
+import segmentsAiLogo from "@/assets/wall/segments-ai.webp";
+import thundercatLogo from "@/assets/wall/thundercat.webp";
+import vspeLogo from "@/assets/wall/vspe.webp";
+import fleursDaveLogo from "@/assets/wall/fleurs-dave.webp";
+import rabLogo from "@/assets/wall/rab.webp";
+import bachtorockLogo from "@/assets/wall/bachtorock.webp";
+import allgoLogo from "@/assets/wall/allgo.webp";
+import meanWellLogo from "@/assets/wall/mean-well.webp";
 import lucidLogo from "@/assets/sponsors/lucid.svg";
 import edmundOpticsLogo from "@/assets/sponsors/edmund-optics.svg";
-import andersonPowerLogo from "@/assets/sponsors/anderson-power-white.png";
-import rc4wdLogo from "@/assets/sponsors/rc4wd.png";
-import progressiveRcLogo from "@/assets/progressive-rc.png";
-import pixyCamLogo from "@/assets/pixycam.png";
-import hitecLogo from "@/assets/Hitc.png";
-import openmvLogo from "@/assets/openmv.png";
-import holmesHobbiesLogo from "@/assets/holmes-hobbies.png";
-import orbbecLogo from "@/assets/orbbec-logo.png";
-import injoraLogo from "@/assets/injora-logo.png";
-import altitudeHobbiesLogo from "@/assets/altitude-hobbies.png";
-import hakkoLogo from "@/assets/hakko.jpg";
-import savoxLogo from "@/assets/savox.png";
-import mcleanDentistryLogo from "@/assets/sponsors/mclean-family-dentistry.png";
-import misumiLogo from "@/assets/sponsors/misumi.png";
-import nvlxLabsLogo from "@/assets/sponsors/nvlx-labs.png";
-import andonstarLogo from "@/assets/sponsors/andonstar.png";
-import eloopLogo from "@/assets/sponsors/eloop.png";
+import andersonPowerLogo from "@/assets/wall/anderson-power.webp";
+import rc4wdLogo from "@/assets/wall/rc4wd.webp";
+import progressiveRcLogo from "@/assets/wall/progressive-rc.webp";
+import pixyCamLogo from "@/assets/wall/pixy-cam.webp";
+import hitecLogo from "@/assets/wall/hitec.webp";
+import openmvLogo from "@/assets/wall/openmv.webp";
+import holmesHobbiesLogo from "@/assets/wall/holmes-hobbies.webp";
+import orbbecLogo from "@/assets/wall/orbbec.webp";
+import injoraLogo from "@/assets/wall/injora.webp";
+import altitudeHobbiesLogo from "@/assets/wall/altitude-hobbies.webp";
+import hakkoLogo from "@/assets/wall/hakko.webp";
+import savoxLogo from "@/assets/wall/savox.webp";
+import mcleanDentistryLogo from "@/assets/wall/mclean-dentistry.webp";
+import misumiLogo from "@/assets/wall/misumi.webp";
+import nvlxLabsLogo from "@/assets/wall/nvlx-labs.webp";
+import andonstarLogo from "@/assets/wall/andonstar.webp";
+import eloopLogo from "@/assets/wall/eloop.webp";
 import infantry29Patch from "@/assets/sponsors/29th-infantry-division.svg";
-import somireddyLawLogo from "@/assets/sponsors/somireddy-law-group.png";
-import cruisinOceanCityLogo from "@/assets/sponsors/cruisin-ocean-city.png";
-import dinoLiteLogo from "@/assets/sponsors/dino-lite.png";
+import somireddyLawLogo from "@/assets/wall/somireddy-law.webp";
+import cruisinOceanCityLogo from "@/assets/wall/cruisin-ocean-city.webp";
+import dinoLiteLogo from "@/assets/wall/dino-lite.webp";
 import triadEngineeringLogo from "@/assets/sponsors/triad-engineering.svg";
-import cellsiteSolutionsLogo from "@/assets/sponsors/cellsite-solutions.png";
-import yatesDesygnLogo from "@/assets/sponsors/yates-desygn.png";
-import vfwLogo from "@/assets/sponsors/vfw.png";
-import vanillaCyberLogo from "@/assets/sponsors/vanilla-cyber.png";
-import novateurLogo from "@/assets/sponsors/novateur.png";
-import pattersonSheridanLogo from "@/assets/sponsors/patterson-sheridan.png";
-import giulianiAssociatesLogo from "@/assets/sponsors/giuliani-associates.png";
+import cellsiteSolutionsLogo from "@/assets/wall/cellsite-solutions.webp";
+import yatesDesygnLogo from "@/assets/wall/yates-desygn.webp";
+import vfwLogo from "@/assets/wall/vfw.webp";
+import vanillaCyberLogo from "@/assets/wall/vanilla-cyber.webp";
+import novateurLogo from "@/assets/wall/novateur.webp";
+import pattersonSheridanLogo from "@/assets/wall/patterson-sheridan.webp";
+import giulianiAssociatesLogo from "@/assets/wall/giuliani-associates.webp";
 
 type Sponsor = {
   name: string;
-  /** Logo file. A sponsor without one can pass `badge` instead. */
+  /** Logo file. A sponsor without one is set in type, by its full name. */
   logo?: string;
-  /** Drawn stand-in for a logo (used for the featured partner). */
-  badge?: ReactNode;
-  /** Where the sponsor is based, shown on the featured partner card. */
-  place?: string;
-  /** A sentence or two of thanks, shown on the featured partner card. */
-  blurb?: string;
-  /** Where the tile links. A sponsor with no website of its own leaves this out and the tile is not a link. */
+  /** Where the logo links. Leave it out for a sponsor with no website of its own. */
   href?: string;
-  /** Short tag under the logo, e.g. for in-kind hardware sponsors. */
-  tag?: string;
-  /** The sponsor's own logo is white-on-dark, so it sits on a dark panel instead of white. */
+  /** Gave hardware rather than money. */
+  hardware?: boolean;
+  /** The logo is drawn for dark backgrounds, so it keeps a dark rectangle behind it. */
   darkPanel?: boolean;
+  /** Print the name under the logo, for a logo that doesn't say who it is. */
+  showName?: boolean;
 };
 
 type SponsorGroup = {
@@ -69,41 +63,6 @@ type SponsorGroup = {
   label: string;
   sponsors: Sponsor[];
 };
-
-const HARDWARE = "Hardware";
-
-/** Type-only stand-in for a logo, for a sponsor that has none to send. */
-function ThomasFoundationBadge() {
-  return (
-    <div className="aa-foundation-badge" aria-hidden="true">
-      <span className="aa-foundation-badge__mono">AMT</span>
-      <span className="aa-foundation-badge__rule" />
-      <span className="aa-foundation-badge__sub">Charitable Foundation</span>
-    </div>
-  );
-}
-
-/** Type-only stand-in for the Woman's Club of Springfield, which has not sent a logo file. */
-function WomansClubBadge() {
-  return (
-    <div className="aa-foundation-badge" aria-hidden="true">
-      <span className="aa-foundation-badge__mono">WCoS</span>
-      <span className="aa-foundation-badge__rule" />
-      <span className="aa-foundation-badge__sub">Springfield, Virginia</span>
-    </div>
-  );
-}
-
-/** Type-only stand-in for the CMU DRIVE Lab, which has not sent a logo file. */
-function DriveLabBadge() {
-  return (
-    <div className="aa-foundation-badge" aria-hidden="true">
-      <span className="aa-foundation-badge__mono">DRIVE</span>
-      <span className="aa-foundation-badge__rule" />
-      <span className="aa-foundation-badge__sub">Lab · Carnegie Mellon</span>
-    </div>
-  );
-}
 
 /**
  * The sponsor wall. Add a sponsor here once (logo file in src/assets/sponsors/) and it
@@ -114,15 +73,7 @@ const sponsorGroups: SponsorGroup[] = [
     // October 2026: $2,060 toward car two, the build estimate we quoted the post.
     id: "partner",
     label: "Car two partner",
-    sponsors: [
-      {
-        name: POST28.fullName,
-        badge: <Post28Badge size="lg" />,
-        place: POST28.place,
-        href: POST28.href,
-        blurb: `In its 100th-anniversary year, Post 28 gave $${POST28.amount.toLocaleString("en-US")}, the full build estimate we sent the post for car two. It pays for car two's two circuit boards, and the post's name goes on the car.`,
-      },
-    ],
+    sponsors: [{ name: POST28.fullName, href: POST28.href }],
   },
   {
     id: "lab",
@@ -146,7 +97,7 @@ const sponsorGroups: SponsorGroup[] = [
         name: "Vanilla Cyber",
         logo: vanillaCyberLogo,
         href: "https://www.vanillacyber.com/",
-        tag: HARDWARE,
+        hardware: true,
       },
       {
         // Ashburn AI research firm (CTO Zeeshan Rasheed): donated a desktop with an RTX 2080 and
@@ -155,17 +106,16 @@ const sponsorGroups: SponsorGroup[] = [
         name: "Novateur Research Solutions",
         logo: novateurLogo,
         href: "https://novateur.ai/",
-        tag: HARDWARE,
+        hardware: true,
       },
       {
         // Dr. John Dolan's Driverless Intelligent Vehicles Lab at Carnegie Mellon: donated three
         // GPU servers (two with 2x NVIDIA Titan Xp) for model training, picked up 15 November
-        // 2026. Dr. Dolan asked that the donation be credited to the DRIVE Lab. No logo file,
-        // so a type-only badge stands in.
+        // 2026. Dr. Dolan asked that the donation be credited to the DRIVE Lab. No logo file, so the
+        // name is set in type.
         name: "DRIVE Lab, Carnegie Mellon University",
-        badge: <DriveLabBadge />,
         href: "https://drive-lab-cmu.github.io/",
-        tag: HARDWARE,
+        hardware: true,
       },
     ],
   },
@@ -208,6 +158,7 @@ const sponsorGroups: SponsorGroup[] = [
         // The post asked for the 29th Infantry Division patch on car 2, so the patch stands in for a logo.
         name: "John Lyon VFW Post 3150",
         logo: infantry29Patch,
+        showName: true,
         href: "https://vfw3150.org/",
       },
       {
@@ -251,15 +202,13 @@ const sponsorGroups: SponsorGroup[] = [
       },
       {
         // Falls Church family foundation: $250 gift, noted 7 Nov 2026. No logo or website of its
-        // own that we know of, so a type-only badge stands in and the tile is not a link.
+        // own that we know of, so the name is set in type and is not a link.
         name: "Adele M. Thomas Charitable Foundation, Inc.",
-        badge: <ThomasFoundationBadge />,
       },
       {
         // GFWC club in Springfield (president Shirley Coling). We showed the car at its meeting on
-        // 10 November 2026. Added 11 November 2026; no logo file yet, so a type-only badge stands in.
-        name: "Woman's Club of Springfield",
-        badge: <WomansClubBadge />,
+        // 10 November 2026. Added 11 November 2026; no logo file yet, so the name is set in type.
+        name: "Woman’s Club of Springfield",
         href: "https://womansclubofspringfield.org/",
       },
       {
@@ -273,68 +222,68 @@ const sponsorGroups: SponsorGroup[] = [
         name: "LUCID Vision Labs",
         logo: lucidLogo,
         href: "https://thinklucid.com/",
-        tag: HARDWARE,
+        hardware: true,
       },
       {
         // Sponsored the TECHSPEC #91157 lens for the LUCID camera (MOU signed Oct 2026).
         name: "Edmund Optics",
         logo: edmundOpticsLogo,
         href: "https://www.edmundoptics.com/",
-        tag: HARDWARE,
+        hardware: true,
         darkPanel: true,
       },
       {
         name: "MEAN WELL",
         logo: meanWellLogo,
         href: "https://www.meanwellusa.com/",
-        tag: HARDWARE,
+        hardware: true,
       },
       {
         name: "Anderson Power",
         logo: andersonPowerLogo,
         href: "https://www.andersonpower.com/",
-        tag: HARDWARE,
+        hardware: true,
         darkPanel: true,
       },
-      { name: "RC4WD", logo: rc4wdLogo, href: "https://www.rc4wd.com/", tag: HARDWARE },
+      { name: "RC4WD", logo: rc4wdLogo, href: "https://www.rc4wd.com/", hardware: true },
       {
         name: "Progressive RC",
         logo: progressiveRcLogo,
         href: "https://www.progressiverc.com/",
-        tag: HARDWARE,
+        hardware: true,
       },
-      { name: "Pixy Cam", logo: pixyCamLogo, href: "https://pixycam.com/", tag: HARDWARE },
-      { name: "Hitec RC", logo: hitecLogo, href: "https://hitecrcd.com/", tag: HARDWARE },
-      { name: "OpenMV", logo: openmvLogo, href: "https://openmv.io/", tag: HARDWARE },
+      { name: "Pixy Cam", logo: pixyCamLogo, href: "https://pixycam.com/", hardware: true },
+      { name: "Hitec RC", logo: hitecLogo, href: "https://hitecrcd.com/", hardware: true },
+      { name: "OpenMV", logo: openmvLogo, href: "https://openmv.io/", hardware: true },
       {
         name: "Holmes Hobbies",
         logo: holmesHobbiesLogo,
         href: "https://holmeshobbies.com/",
-        tag: HARDWARE,
+        hardware: true,
       },
-      { name: "Orbbec", logo: orbbecLogo, href: "https://www.orbbec.com/", tag: HARDWARE },
-      { name: "INJORA", logo: injoraLogo, href: "https://www.injora.com/", tag: HARDWARE },
+      { name: "Orbbec", logo: orbbecLogo, href: "https://www.orbbec.com/", hardware: true },
+      { name: "INJORA", logo: injoraLogo, href: "https://www.injora.com/", hardware: true },
       {
         name: "Altitude Hobbies",
         logo: altitudeHobbiesLogo,
         href: "https://www.altitudehobbies.com/",
-        tag: HARDWARE,
+        hardware: true,
       },
-      { name: "Hakko", logo: hakkoLogo, href: "https://www.hakkousa.com/", tag: HARDWARE },
-      { name: "Savox", logo: savoxLogo, href: "https://www.teamsavox.com/", tag: HARDWARE },
-      { name: "MISUMI", logo: misumiLogo, href: "https://us.misumi-ec.com/", tag: HARDWARE },
-      { name: "Andonstar", logo: andonstarLogo, href: "https://andonstar.com/", tag: HARDWARE },
+      { name: "Hakko", logo: hakkoLogo, href: "https://www.hakkousa.com/", hardware: true },
+      { name: "Savox", logo: savoxLogo, href: "https://www.teamsavox.com/", hardware: true },
+      { name: "MISUMI", logo: misumiLogo, href: "https://us.misumi-ec.com/", hardware: true },
+      { name: "Andonstar", logo: andonstarLogo, href: "https://andonstar.com/", hardware: true },
       {
         name: "Dino-Lite",
         logo: dinoLiteLogo,
         href: "https://www.dinolite.us/",
-        tag: HARDWARE,
+        hardware: true,
         darkPanel: true,
       },
     ],
   },
   {
-    // People who gave on their own rather than through a company. Shown as names only, no tiles.
+    // People who gave on their own rather than through a company. Shown as names only.
     id: "individual",
     label: "Individual supporters",
     sponsors: [
@@ -346,146 +295,92 @@ const sponsorGroups: SponsorGroup[] = [
   },
 ];
 
-function Logo({ sponsor, className = "" }: { sponsor: Sponsor; className?: string }) {
-  return (
-    <div
-      className={`aa-sponsor__logo ${sponsor.darkPanel ? "aa-sponsor__logo--dark" : ""} ${className}`}
-    >
-      {/* The name is printed next to the logo inside the same link, so the image is decorative. */}
-      {sponsor.logo ? <img src={sponsor.logo} alt="" loading="lazy" /> : sponsor.badge}
-    </div>
-  );
-}
-
-function SponsorTile({ sponsor, large = false }: { sponsor: Sponsor; large?: boolean }) {
-  const inner = (
-    <>
-      <Logo sponsor={sponsor} />
-      <div className="aa-sponsor__meta">
-        <p className="aa-sponsor__name">{sponsor.name}</p>
-        {sponsor.tag ? <span className="aa-sponsor__tag">{sponsor.tag}</span> : null}
-      </div>
-    </>
-  );
-  const className = `aa-sponsor ${large ? "aa-sponsor--lg" : ""}`;
-
-  if (!sponsor.href) {
-    return <div className={`${className} aa-sponsor--static`}>{inner}</div>;
-  }
-  return (
-    <a href={sponsor.href} target="_blank" rel="noopener noreferrer" className={className}>
-      {inner}
-    </a>
-  );
-}
-
-/** Wide card for the featured partner, with a line or two of thanks. */
-function PartnerFeature({ sponsor }: { sponsor: Sponsor }) {
-  return (
-    <a
-      href={sponsor.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="aa-partner grid gap-6 items-center md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-    >
-      <Logo sponsor={sponsor} className="aa-partner__logo" />
-      <div>
-        <p className="aa-partner__name">{sponsor.name}</p>
-        {sponsor.place ? <p className="aa-meta">{sponsor.place}</p> : null}
-        {sponsor.blurb ? <p className="mt-6 aa-prose">{sponsor.blurb}</p> : null}
-      </div>
-    </a>
-  );
-}
-
-function Group({ group, children }: { group: SponsorGroup; children: ReactNode }) {
-  return (
-    <div className="grid gap-4 content-start">
-      <h3 className={`aa-sponsor-group__label aa-sponsor-group--${group.id}`}>
-        <span className="aa-sponsor-group__dot" aria-hidden="true" />
-        {group.label}
-      </h3>
-      {children}
-    </div>
-  );
-}
-
-/** Number of sponsors on the wall, also shown on the org drawing on /about. */
+/** Everyone who has given, also shown under the board on /about. */
 export const SPONSOR_COUNT = sponsorGroups.reduce((n, g) => n + g.sponsors.length, 0);
 
+function LogoLink({ sponsor }: { sponsor: Sponsor }) {
+  const inner = sponsor.logo ? (
+    <>
+      <img
+        src={sponsor.logo}
+        alt={sponsor.showName ? "" : sponsor.name}
+        loading="lazy"
+        decoding="async"
+        className={sponsor.darkPanel ? "is-dark" : undefined}
+      />
+      {sponsor.showName ? <span className="wall__cap">{sponsor.name}</span> : null}
+    </>
+  ) : (
+    <span className="wall__type">{sponsor.name}</span>
+  );
+  return (
+    <li>
+      {sponsor.href ? (
+        <a href={sponsor.href} target="_blank" rel="noopener noreferrer">
+          {inner}
+        </a>
+      ) : (
+        inner
+      )}
+    </li>
+  );
+}
+
+function LogoRow({ label, size, sponsors }: { label: string; size: string; sponsors: Sponsor[] }) {
+  return (
+    <div className="aa-grid wall__row">
+      <h3>{label}</h3>
+      <ul className={`wall__logos wall__logos--${size}`}>
+        {sponsors.map((s) => (
+          <LogoLink key={s.name} sponsor={s} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const and = new Intl.ListFormat("en-US", { type: "conjunction" });
+
 export function SponsorWall({ showCta = true }: { showCta?: boolean }) {
-  const byId = Object.fromEntries(sponsorGroups.map((g) => [g.id, g])) as Record<
-    SponsorGroup["id"],
-    SponsorGroup
-  >;
+  const of = (id: SponsorGroup["id"]) => sponsorGroups.find((g) => g.id === id)?.sponsors ?? [];
+  const bronze = of("bronze");
+  const people = of("individual").map((s) => s.name);
 
   return (
-    <Row
-      id="sponsors"
-      topic
-      variant="wide"
-      title="Our sponsors"
-      meta={[`${SPONSOR_COUNT} on the wall`]}
-    >
-      {showCta ? (
-        <div>
-          <Link to="/donate" hash="sponsoring" className="aa-btn aa-btn--secondary">
-            Become a sponsor
-          </Link>
+    <section id="sponsors" className="aa-sec aa-white wall">
+      <div className="aa-wrap">
+        <h2 className="aa-head">{SPONSOR_COUNT} sponsors so far.</h2>
+        <div className="aa-grid wall__first">
+          <h3 className="aa-name">
+            <a href={POST28.href} target="_blank" rel="noopener noreferrer">
+              American Legion Post{"\u00a0"}28
+            </a>
+          </h3>
+          <p>
+            {POST28.place}. The post gave ${POST28.amount.toLocaleString("en-US")} for the car’s
+            circuit boards, and its name goes on the car.
+          </p>
         </div>
-      ) : null}
-
-      {byId.partner.sponsors.length ? (
-        <div className={showCta ? "mt-12" : undefined}>
-          <Group group={byId.partner}>
-            {byId.partner.sponsors.map((s) => (
-              <PartnerFeature key={s.name} sponsor={s} />
-            ))}
-          </Group>
-        </div>
-      ) : null}
-
-      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-6">
-        {[byId.lab, byId.gold].map((group) => (
-          <Group key={group.id} group={group}>
-            {group.sponsors.map((s) => (
-              <SponsorTile key={s.name} sponsor={s} large />
-            ))}
-          </Group>
-        ))}
+        <LogoRow label="Lab sponsor" size="l" sponsors={of("lab")} />
+        <LogoRow label="Gold" size="l" sponsors={of("gold")} />
+        <LogoRow label="Silver" size="m" sponsors={of("silver")} />
+        <LogoRow label="Bronze" size="s" sponsors={bronze.filter((s) => !s.hardware)} />
+        <LogoRow
+          label="Bronze, for hardware"
+          size="s"
+          sponsors={bronze.filter((s) => s.hardware)}
+        />
+        {people.length ? (
+          <p className="wall__people">And {and.format(people)}, who gave on their own.</p>
+        ) : null}
+        {showCta ? (
+          <p className="wall__cta">
+            <Link to="/donate" hash="sponsoring" className="aa-btn">
+              Sponsor the car
+            </Link>
+          </p>
+        ) : null}
       </div>
-
-      <div className="mt-12">
-        <Group group={byId.silver}>
-          <div className="grid gap-4 sm:grid-cols-2 md:gap-6">
-            {byId.silver.sponsors.map((s) => (
-              <SponsorTile key={s.name} sponsor={s} large />
-            ))}
-          </div>
-        </Group>
-      </div>
-
-      <div className="mt-12">
-        <Group group={byId.bronze}>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {byId.bronze.sponsors.map((s) => (
-              <SponsorTile key={s.name} sponsor={s} />
-            ))}
-          </div>
-        </Group>
-      </div>
-
-      {byId.individual.sponsors.length ? (
-        <div className="mt-12">
-          <Group group={byId.individual}>
-            <ul className="aa-supporters">
-              {byId.individual.sponsors.map((s) => (
-                <li key={s.name}>{s.name}</li>
-              ))}
-            </ul>
-          </Group>
-        </div>
-      ) : null}
-    </Row>
+    </section>
   );
 }

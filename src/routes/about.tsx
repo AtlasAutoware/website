@@ -1,293 +1,216 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { PageHead, Row } from "@/components/Ledger";
-import { Figure } from "@/components/Figure";
-import { Notes } from "@/components/Notes";
-import { DefList } from "@/components/DefList";
-import { OrgDiagram } from "@/components/drawings/OrgDiagram";
+import { Nav } from "@/components/Nav";
+import { OrgChart } from "@/components/OrgChart";
+import { Br, PageTop } from "@/components/PageTop";
 import { CONTACT_EMAIL, pageHead } from "@/lib/meta";
-
-const JOIN_URL =
-  "https://atlasautoware.notion.site/Atlas-Autoware-Join-the-Team-40052980035081a59f65e760824601e8";
+import { EXT, GITHUB_URL, JOIN_URL, LINKEDIN_URL, PHONE, PHONE_HREF, PRESIDENT } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead({
       path: "/about",
       title: "About Atlas Autoware",
-      description: "Who runs it, how it connects to TJHSST, its history and how to join.",
+      description:
+        "Who runs it, how it connects to TJHSST, what has happened so far and how to join.",
     }),
   component: AboutPage,
 });
 
-const GOVERNANCE = [
-  { term: "Legal name", body: "AtlasAutoware. We go by Atlas Autoware." },
-  { term: "Formed", body: "Virginia nonstock corporation, 5 Aug 2022." },
-  {
-    term: "Tax status",
-    body: "501(c)⁠(3) public charity under 509(a)(2). IRS determination letter dated 26 Aug 2022; listed in IRS Pub 78.",
-  },
-  { term: "EIN", body: "88-3747265" },
-  { term: "Filings", body: "Fiscal year July to June. Files Form 990-N." },
-  {
-    term: "PayPal Giving Fund",
-    body: (
-      <>
-        Listed as a{" "}
-        <a
-          href="https://www.paypal.com/fundraiser/charity/4692391"
-          className="aa-link"
-          rel="noopener noreferrer"
-        >
-          confirmed charity
-        </a>
-        .
-      </>
-    ),
-  },
-  { term: "Paperwork", body: "W-9 and receipts on request." },
-];
-
-const PROGRAM = [
-  {
-    term: "TJHSST Computer Systems Research Lab",
-    body: "Senior research on car one runs here, including Eshan Iyer's paper of 23 Sep 2026.",
-  },
-  {
-    term: "TJ Self-Driving Cars club",
-    body: "The club at TJHSST through which members work on the cars. Eshan Gillani is its president.",
-  },
-  {
-    term: "George Mason University",
-    body: "Our lab sponsor. There is no permanent loop track at school yet, so we plan our track work at a GMU lab.",
-  },
-];
-
-const TOOLS = [
-  { term: "Circuit boards", body: "KiCad" },
-  { term: "Car software", body: "ROS 2, VESC Tool, Python, C++, Docker" },
-  { term: "Machine learning", body: "PyTorch and Ultralytics, ONNX Runtime, TensorRT" },
-  {
-    term: "Compute",
-    body: "The team JupyterHub (one RTX A4500) and the TJ CSL cluster",
-  },
-  {
-    term: "Bench",
-    body: "A Hakko soldering station, Andonstar and Dino-Lite microscopes, and a Bambu Lab P1S that prints car two's parts in PETG-CF",
-  },
-];
-
-const HISTORY = [
+const SO_FAR = [
   {
     date: "2022-08-05",
-    label: "5 Aug 2022",
-    title: "Incorporated in Virginia",
-    body: "Founded by Manav Gagvani and Adi Desai as a nonstock corporation. The IRS exemption is effective the same day.",
+    label: "August 2022",
+    text: "Manav Gagvani and Adi Desai start Atlas Autoware. The IRS grants its nonprofit status the same month.",
   },
+  // Wording verified by the team (Oct 2026): keep it exact.
+  { date: "2022", label: "2022", text: "8th at IGVC. Against college teams." },
+  { date: "2024", label: "2024", text: "The car follows a hallway wall." },
+  // Wording verified by the team (Oct 2026): keep the sentence exact.
   {
-    date: "2022-08-26",
-    label: "26 Aug 2022",
-    title: "IRS determination letter",
-    body: "A 501(c)⁠(3) public charity under 509(a)(2).",
-  },
-  {
-    // Wording verified by the team (Oct 2026): keep it exact.
-    date: "2022",
-    label: "2022",
-    title: "8th at IGVC 2022",
-    body: "Against college teams.",
-  },
-  {
-    date: "2024",
-    label: "2024",
-    title: "A car that followed a wall",
-    body: "An earlier TJHSST Senior Research project left the 1/10-scale car following a hallway wall.",
-  },
-  {
-    // Wording verified by the team (Oct 2026): keep it exact.
     date: "2026-06-22",
-    label: "22–25 Jun 2026",
-    title: "IEEE IV 2026 in Detroit",
-    body: "A hardware failure stopped the car before the finish, our first DNF.",
-    href: "https://ieee-iv.org/2026/",
+    label: "June 2026",
+    text: "IEEE IV 2026 in Detroit. A hardware failure stopped the car before the finish, our first DNF.",
   },
   {
     date: "2026-07",
-    label: "Jul–Aug 2026",
-    title: "Car one rebuilt",
-    body: "Around a VESC motor controller and a sensored motor.",
-    href: "/the-car",
+    label: "Summer 2026",
+    text: "We rebuild the car around a new motor controller and a sensored motor.",
   },
   {
     date: "2026-09-23",
-    label: "23 Sep 2026",
-    title: "Research paper finished",
-    body: "“AtlasAutoware: Real-Time On-Vehicle Neural Network Inference for Autonomous 1/10-Scale Racing.”",
-    byline: "Eshan Iyer",
-  },
-  {
-    date: "2026-09-27",
-    label: "27 Sep 2026",
-    title: "Car two designed",
-    href: "/car-v2",
+    label: "September 2026",
+    text: "Eshan Iyer finishes the research paper on running neural networks on the car.",
   },
   {
     date: "2026-10-22",
-    label: "22 Oct 2026",
-    title: "American Legion Post 28's gift",
-    body: "$2,060 for car two's circuit boards.",
-    href: "/car-v2#names",
+    label: "October 2026",
+    text: "American Legion Post 28 gives $2,060 for the circuit boards.",
   },
-];
-
-const CONTACT = [
-  {
-    term: "Email",
-    body: (
-      <a href={`mailto:${CONTACT_EMAIL}`} className="aa-link">
-        {CONTACT_EMAIL}
-      </a>
-    ),
-  },
-  {
-    term: "Phone",
-    body: (
-      <a href="tel:+17033573347" className="aa-link whitespace-nowrap">
-        703-357-3347
-      </a>
-    ),
-  },
-  {
-    term: "Mail",
-    body: (
-      <>
-        Atlas Autoware
-        <br />
-        3920 Green Look Court
-        <br />
-        Fairfax, VA 22033-2725
-      </>
-    ),
-  },
-  {
-    term: "GitHub",
-    body: (
-      <a href="https://github.com/AtlasAutoware" className="aa-link" rel="noopener noreferrer">
-        github.com/AtlasAutoware
-      </a>
-    ),
-  },
-  {
-    term: "LinkedIn",
-    body: (
-      <a
-        href="https://www.linkedin.com/company/100594298/"
-        className="aa-link"
-        rel="noopener noreferrer"
-      >
-        Atlas Autoware on LinkedIn
-      </a>
-    ),
-  },
+  { date: "2027", label: "Spring 2027", text: "Our next competition." },
 ];
 
 function AboutPage() {
   return (
     <>
       <Nav />
-      <main id="main" className="aa-page">
-        <PageHead
+      <main id="main">
+        <PageTop
           title={
             <>
-              Atlas Autoware is a <span className="whitespace-nowrap">student-run</span> 501(c)⁠(3)
-              in Fairfax, Virginia.
+              About 20 students,
+              <Br />
+              one car.
             </>
           }
-          lead="It was founded by Manav Gagvani and Adi Desai and incorporated in Virginia in August 2022. Its president is Eshan Gillani. At Thomas Jefferson High School for Science and Technology our work runs through the Computer Systems Research Lab and the TJ Self-Driving Cars club. No one is paid."
+          lead="Atlas Autoware is a student-run 501(c)(3) nonprofit in Fairfax, Virginia. We work through the Computer Systems Research Lab and the TJ Self-Driving Cars club at Thomas Jefferson High School for Science and Technology. No one is paid."
         />
 
-        {/* Inverted ledger: governance facts fill the side column beside the org drawing. */}
-        <Row
-          title="How it fits together"
-          side={
-            <div className="mt-6">
-              <DefList items={GOVERNANCE} />
+        <section className="aa-sec aa-white">
+          <div className="aa-wrap">
+            <h2 className="aa-head">How it fits together.</h2>
+            <OrgChart />
+            <div className="aa-grid org__text">
+              <p>
+                A three-member student board governs the nonprofit. {PRESIDENT} is president of both
+                Atlas Autoware and the TJ Self-Driving Cars club, which has a faculty sponsor at
+                TJHSST.
+              </p>
+              <p>
+                The club is open to any TJHSST student. There is no permanent loop track at school
+                yet, so we plan our track work at a George Mason University lab.
+              </p>
             </div>
-          }
-        >
-          <Figure
-            n={1}
-            kind="drawing"
-            caption="How Atlas Autoware, TJHSST, George Mason University and our sponsors connect."
-          >
-            <OrgDiagram />
-          </Figure>
-          <div className="aa-prose mt-6">
-            <p>
-              A three-member student board governs the nonprofit. The TJ Self-Driving Cars club has
-              a faculty sponsor at TJHSST. The board has adopted a{" "}
-              <Link to="/nondiscrimination" className="aa-link">
-                non-discrimination policy
-              </Link>{" "}
-              that applies to every member and program.
+          </div>
+        </section>
+
+        <section className="aa-sec aa-white aa-sec--tight">
+          <div className="aa-wrap">
+            <h2 className="aa-head">So far.</h2>
+            <ol className="aa-rows sofar">
+              {SO_FAR.map((s) => (
+                <li key={s.label + s.date} className="aa-grid">
+                  <time dateTime={s.date} className="aa-title">
+                    {s.label}
+                  </time>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="aa-sec aa-red">
+          <div className="aa-wrap stack">
+            <h2 className="aa-head">
+              Any TJ student
+              <Br />
+              can join.
+            </h2>
+            <p className="aa-lead">
+              Wednesdays, 8th period, B block. Nobody is paid, and older members teach newer ones.
+              You’d work with KiCad, ROS 2, Python and C++, a soldering station and a 3D printer.
             </p>
-            <p>
-              Atlas Autoware is not affiliated with, endorsed by, or sponsored by the Autoware
-              Foundation.
-            </p>
+            <div className="aa-actions">
+              <a href={JOIN_URL} className="aa-btn" rel="noopener noreferrer">
+                Join the team
+              </a>
+            </div>
           </div>
-        </Row>
+        </section>
 
-        <Row topic title="The program">
-          <DefList items={PROGRAM} />
-        </Row>
-
-        <Row title="Join the team">
-          <p className="aa-prose">
-            The club is open to any TJHSST student, and older members teach newer ones. We meet 8th
-            period, Wednesday B block.
-          </p>
-          <div className="mt-6">
-            <a href={JOIN_URL} className="aa-btn aa-btn--primary" rel="noopener noreferrer">
-              Join the team
-            </a>
+        <section className="aa-sec aa-white">
+          <div className="aa-wrap">
+            <h2 className="aa-head">The paperwork.</h2>
+            <dl className="papers">
+              <div>
+                <dt>Legal name</dt>
+                <dd>AtlasAutoware. We go by Atlas Autoware.</dd>
+              </div>
+              <div>
+                <dt>EIN</dt>
+                <dd>88-3747265</dd>
+              </div>
+              <div>
+                <dt>Formed</dt>
+                <dd>Virginia nonstock corporation, August 5, 2022.</dd>
+              </div>
+              <div>
+                <dt>Tax status</dt>
+                <dd>
+                  501(c)(3) public charity under 509(a)(2). IRS determination letter dated August
+                  26, 2022; listed in IRS Pub 78.
+                </dd>
+              </div>
+              <div>
+                <dt>Filings</dt>
+                <dd>Fiscal year July to June. Files Form 990-N.</dd>
+              </div>
+              <div>
+                <dt>PayPal Giving Fund</dt>
+                <dd>
+                  Listed as a{" "}
+                  <a
+                    href="https://www.paypal.com/fundraiser/charity/4692391"
+                    className="aa-link"
+                    {...EXT}
+                  >
+                    confirmed charity
+                  </a>
+                  .
+                </dd>
+              </div>
+              <div>
+                <dt>On request</dt>
+                <dd>W-9 and receipts.</dd>
+              </div>
+              <div>
+                <dt>Policies</dt>
+                <dd>
+                  <Link to="/nondiscrimination" className="aa-link">
+                    Non-discrimination
+                  </Link>
+                  , which applies to every member and program, and{" "}
+                  <Link to="/reserves" className="aa-link">
+                    reserves
+                  </Link>
+                  .
+                </dd>
+              </div>
+            </dl>
           </div>
-        </Row>
+        </section>
 
-        <Row title="What you work with">
-          <DefList items={TOOLS} />
-        </Row>
-
-        <Row
-          topic
-          title="History"
-          // Wording verified by the team (Oct 2026): keep it exact.
-          meta={[
-            "~20 of us on the team",
-            "2 competitions entered so far",
-            "Next competition: spring 2027",
-          ]}
-        >
-          <Notes items={HISTORY} />
-        </Row>
-
-        <Row topic title="Giving">
-          <p className="aa-prose">
-            Gifts are tax-deductible. You can give by PayPal, through the PayPal Giving Fund, from a
-            donor-advised fund, with an employer match or by check. The donate page has the details
-            and the state notice that applies to each of them.
-          </p>
-          <div className="mt-6">
-            <Link to="/donate" className="aa-btn aa-btn--primary">
-              Donate
-            </Link>
+        <section className="aa-sec aa-white aa-sec--tight">
+          <div className="aa-wrap aa-grid two">
+            <h2 className="aa-head">Write to us.</h2>
+            <div className="aa-lead">
+              <p>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="aa-link">
+                  {CONTACT_EMAIL}
+                </a>
+                <br />
+                <a href={PHONE_HREF} className="aa-link">
+                  {PHONE}
+                </a>
+              </p>
+              <address>
+                3920 Green Look Court
+                <br />
+                Fairfax, VA 22033-2725
+              </address>
+              <p>
+                <a href={GITHUB_URL} className="aa-link" rel="noopener noreferrer">
+                  GitHub
+                </a>
+                <br />
+                <a href={LINKEDIN_URL} className="aa-link" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </p>
+            </div>
           </div>
-        </Row>
-
-        <Row title="Contact">
-          <DefList items={CONTACT} />
-        </Row>
+        </section>
       </main>
       <Footer />
     </>

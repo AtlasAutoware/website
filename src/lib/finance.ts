@@ -197,8 +197,7 @@ export async function loadFinance(token: string | undefined): Promise<FinanceSum
 
 /* ---------- Formatting shared by the page ---------- */
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const MONTHS_LONG = [
+const MONTHS = [
   "January",
   "February",
   "March",
@@ -218,24 +217,10 @@ function parts(iso: string) {
   return { y, m, d };
 }
 
-/** "23 Oct 2026" */
-export function shortDate(iso: string): string {
+/** "October 23, 2026" */
+export function usDate(iso: string): string {
   const { y, m, d } = parts(iso);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
-}
-
-/** "23 October 2026" */
-export function longDate(iso: string): string {
-  const { y, m, d } = parts(iso);
-  return `${d} ${MONTHS_LONG[m - 1]} ${y}`;
-}
-
-/** "17 Jul – 23 Oct 2026" (same year) or "17 Jul 2026 – 3 Jan 2027". */
-export function dateRange(fromIso: string, toIso: string): string {
-  const a = parts(fromIso);
-  const b = parts(toIso);
-  if (a.y === b.y) return `${a.d} ${MONTHS[a.m - 1]} – ${b.d} ${MONTHS[b.m - 1]} ${b.y}`;
-  return `${shortDate(fromIso)} – ${shortDate(toIso)}`;
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
 
 export const usd2 = (n: number) =>

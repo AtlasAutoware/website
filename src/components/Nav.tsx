@@ -1,140 +1,97 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import atlasLogo from "@/assets/atlas-logo.png";
+import { Mark } from "@/components/Mark";
 
-const navLinks = [
-  { label: "Home", to: "/" },
-  { label: "Car one", to: "/the-car" },
-  { label: "Car two", to: "/car-v2" },
+const LINKS = [
+  { label: "The car", to: "/the-car" },
+  { label: "The rebuild", to: "/car-v2" },
   { label: "Events", to: "/events" },
   { label: "About", to: "/about" },
 ] as const;
 
-/** Brand mark + wordmark. The disc mark is inverted in the dark theme (see .aa-brand). */
-export function Brand() {
-  return (
-    <Link to="/" className="aa-brand">
-      <img src={atlasLogo} alt="" width={32} height={32} />
-      <span>Atlas Autoware</span>
-    </Link>
-  );
-}
-
-/** Dark is the default; the choice is stored under `aa-theme` and applied before paint in __root. */
-function ThemeToggle() {
-  const [isDark, setIsDark] = useState(true);
-
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  const toggle = () => {
-    const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("aa-theme", next ? "dark" : "light");
-    } catch {
-      /* storage unavailable: the choice lasts for this page view only */
-    }
-    setIsDark(next);
-  };
-
-  return (
-    <button
-      type="button"
-      className="aa-icon-btn"
-      onClick={toggle}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      title={isDark ? "Light theme" : "Dark theme"}
-    >
-      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-    </button>
-  );
-}
-
+/** Always red. It disappears into red sections and reads as a stripe on white ones. */
 export function Nav() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  // Close the menu on route change.
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
 
-  // Escape closes the menu and returns focus to the menu button.
+  // Escape closes the sheet and gives focus back; the page behind doesn't scroll while it's open.
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
     };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+    const wide = window.matchMedia("(min-width: 900px)");
+    const onWide = () => wide.matches && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="aa-nav">
-      <a href="#main" className="aa-skip">
-        Skip to content
-      </a>
-      <div className="aa-nav__inner">
-        <Brand />
-
-        <nav className="aa-nav__links" aria-label="Main">
-          {navLinks.map(({ label, to }) => (
+    <>
+      <header className="aa-nav">
+        <a href="#main" className="aa-skip">
+          Skip to content
+        </a>
+        <div className="aa-wrap aa-nav__inner">
+          <Link to="/" className="aa-brand">
+            <Mark />
+            <span>Atlas Autoware</span>
+          </Link>
+          <nav className="aa-nav__links" aria-label="Main">
+            {LINKS.map(({ label, to }) => (
+              <Link
+                key={to}
+                to={to}
+                className="aa-nav__link"
+                activeProps={{ "aria-current": "page" }}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <Link to="/donate" className="aa-btn" activeProps={{ "aria-current": "page" }}>
+            Donate
+          </Link>
+          <button
+            ref={button}
+            type="button"
+            className="aa-burger"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="aa-sheet"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+          </button>
+        </div>
+      </header>
+      {open ? (
+        <nav id="aa-sheet" className="aa-sheet" aria-label="Menu">
+          {[{ label: "Home", to: "/" } as const, ...LINKS].map(({ label, to }) => (
             <Link
               key={to}
               to={to}
-              className="aa-nav__link"
+              className="aa-step"
               activeOptions={{ exact: to === "/" }}
               activeProps={{ "aria-current": "page" }}
+              onClick={() => setOpen(false)}
             >
               {label}
             </Link>
           ))}
         </nav>
-
-        <div className="aa-nav__actions">
-          <ThemeToggle />
-          <Link
-            to="/donate"
-            className="aa-btn aa-btn--primary aa-btn--sm aa-nav__donate"
-            activeProps={{ "aria-current": "page" }}
-          >
-            Donate
-          </Link>
-          <button
-            ref={menuButton}
-            type="button"
-            className="aa-icon-btn aa-nav__menu-btn"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="aa-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
-        </div>
-      </div>
-
-      <nav id="aa-menu" className="aa-menu" aria-label="Menu" hidden={!menuOpen}>
-        {navLinks.map(({ label, to }) => (
-          <Link
-            key={to}
-            to={to}
-            className="aa-menu__link"
-            activeOptions={{ exact: to === "/" }}
-            activeProps={{ "aria-current": "page" }}
-            onClick={() => setMenuOpen(false)}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
-    </header>
+      ) : null}
+    </>
   );
 }

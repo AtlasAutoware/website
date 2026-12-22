@@ -3,21 +3,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { useState, type MouseEvent } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { PageHead, Row } from "@/components/Ledger";
-import { SpecTable } from "@/components/SpecTable";
-import { DefList } from "@/components/DefList";
+import { Br, PageTop } from "@/components/PageTop";
 import { SponsorWall } from "@/components/SponsorWall";
-import { FundraisingProgress, SEASON_GOAL, SEASON_RAISED } from "@/components/Fundraising";
 import { CONTACT_EMAIL, pageHead } from "@/lib/meta";
-import {
-  dateRange,
-  loadFinance,
-  longDate,
-  shortDate,
-  usd2,
-  type FinanceSummary,
-} from "@/lib/finance";
+import { loadFinance, usDate, usd2, type FinanceSummary } from "@/lib/finance";
 import { runtimeSecret } from "@/lib/runtime-env";
+import { SEASON_GOAL, SEASON_LEFT, SEASON_MET, SEASON_RAISED, usd } from "@/lib/season";
+import { EXT } from "@/lib/site";
+import sideL from "@/assets/car/side-l.webp";
+import sideS from "@/assets/car/side-s.webp";
 
 /** Reads the Spending dashboard in Notion on the server; never throws (falls back to the snapshot). */
 const getFinance = createServerFn({ method: "GET" }).handler(async () =>
@@ -46,12 +40,6 @@ const CONTACT = CONTACT_EMAIL;
 const AMOUNTS = [25, 50, 100, 250, 500, 1000];
 const DEFAULT_AMOUNT = "50";
 
-const usd = (n: number) =>
-  `$${n.toLocaleString("en-US", {
-    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
-
 /** A positive dollar amount with at most two decimals, or null. Accepts "$1,000" and "75.5". */
 function parseAmount(raw: string): number | null {
   const cleaned = raw.trim().replace(/^\$/, "").replace(/,/g, "");
@@ -61,8 +49,6 @@ function parseAmount(raw: string): number | null {
 }
 
 const paypalHref = (amount: number) => `${PAYPAL}${encodeURIComponent(String(amount))}`;
-
-const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function GiveForm() {
   const [preset, setPreset] = useState(DEFAULT_AMOUNT);
@@ -78,11 +64,11 @@ function GiveForm() {
   };
 
   return (
-    <div className="aa-card">
-      <h3 className="aa-h3">Give with PayPal</h3>
+    <div className="give">
+      <h2 className="aa-title">Give with PayPal</h2>
 
-      <fieldset className="mt-6 aa-amounts">
-        <legend>Amount</legend>
+      <fieldset className="amounts">
+        <legend className="sr-only">Amount</legend>
         {AMOUNTS.map((n) => (
           <label key={n}>
             <input
@@ -95,18 +81,15 @@ function GiveForm() {
                 setUseCustom(false);
               }}
             />
-            {usd(n)}
+            <span>{usd(n)}</span>
           </label>
         ))}
       </fieldset>
 
-      <div className="mt-6 grid gap-2">
-        <label htmlFor="custom-amount" className="aa-field-label">
-          Or enter another amount, in US dollars
-        </label>
+      <div className="give__other">
+        <label htmlFor="custom-amount">Or another amount, in US dollars</label>
         <input
           id="custom-amount"
-          className="aa-field"
           type="text"
           inputMode="decimal"
           autoComplete="off"
@@ -119,14 +102,14 @@ function GiveForm() {
           }}
         />
         {showError ? (
-          <p id="custom-amount-error" className="aa-error" role="alert">
+          <p id="custom-amount-error" className="give__error" role="alert">
             Enter an amount above $0, like 75 or 75.50.
           </p>
         ) : null}
       </div>
 
       {/* Keep the state notice and the checkbox below word for word. */}
-      <div className="mt-6 aa-notice" role="note">
+      <div className="give__notice" role="note">
         Atlas Autoware is a registered 501(c)(3), but it is not yet registered to solicit charitable
         contributions in every state. We cannot accept donations from residents of California,
         Illinois, Mississippi, New Hampshire, New York, North Dakota, Oklahoma, Oregon, or Utah, or
@@ -139,26 +122,26 @@ function GiveForm() {
 
       {/* Kept as on the previous site: the box records the donor's confirmation and does not
           block the link. Whether it should gate the button is an open decision for the board. */}
-      <label className="mt-6 aa-check">
+      <label className="give__check">
         <input type="checkbox" />
         <span>I confirm I am a U.S. resident and not a resident of any state listed above.</span>
       </label>
 
       <a
         href={amount === null ? undefined : paypalHref(amount)}
-        {...ext}
+        {...EXT}
         role={amount === null ? "link" : undefined}
         aria-disabled={amount === null ? true : undefined}
         aria-describedby={amount === null ? "custom-amount-error" : undefined}
         tabIndex={amount === null ? 0 : undefined}
         onClick={blockInvalid}
-        className="mt-6 aa-btn aa-btn--primary aa-btn--block"
+        className="aa-btn aa-btn--pay"
       >
         {amount === null ? "Donate with PayPal" : `Donate ${usd(amount)} with PayPal`}
       </a>
 
-      <p className="mt-6 aa-meta">
-        You'll complete your donation on PayPal, and PayPal will email you a receipt. Atlas Autoware
+      <p className="aa-small aa-grey give__after">
+        You’ll complete your donation on PayPal, and PayPal will email you a receipt. Atlas Autoware
         is a registered 501(c)(3) nonprofit, so your donation is tax-deductible. Our EIN is
         88-3747265.
       </p>
@@ -166,171 +149,202 @@ function GiveForm() {
   );
 }
 
-/* ---------- Spent so far: live from the Spending dashboard in Notion ---------- */
+/* ---------- Where it has gone: live from the Spending dashboard in Notion ---------- */
 
-function SpentSoFar({ finance }: { finance: FinanceSummary }) {
+function Spent({ finance }: { finance: FinanceSummary }) {
   const bank = finance.balances[0];
-  const meta = [dateRange(finance.since, finance.through)];
-  if (bank) meta.push(`${usd2(bank.balance)} in the bank on ${shortDate(bank.asOf)}`);
-  meta.push(finance.live ? "From our books, read live" : "From our books");
   return (
-    <Row title="Spent so far" meta={meta}>
-      <p className="aa-prose">
-        Spent {longDate(finance.since)} to {longDate(finance.through)}, {usd2(finance.total)} in
-        total:
-      </p>
-      <div className="mt-6">
-        <SpecTable
-          columns={["Item", "Amount"]}
-          numericCols={[1]}
-          rows={finance.categories.map((c) => [c.name, usd2(c.amount)])}
-          caption={
-            bank
-              ? `Cash on hand: ${usd2(bank.balance)} in the bank on ${longDate(bank.asOf)}. Gifts are counted before PayPal's fee; the fee is the processing line above.`
-              : "Gifts are counted before PayPal's fee; the fee is the processing line above."
-          }
-        />
+    <section className="aa-sec aa-white">
+      <div className="aa-wrap aa-grid two">
+        <h2 className="aa-head">
+          Where it
+          <Br />
+          has gone.
+        </h2>
+        <div>
+          <p>
+            Spent from {usDate(finance.since)} to {usDate(finance.through)}: {usd2(finance.total)}.
+            {finance.live ? " This table is read live from our books." : " This is from our books."}
+          </p>
+          <table className="aa-table spent">
+            <caption>
+              {bank
+                ? `Cash on hand: ${usd2(bank.balance)} in the bank on ${usDate(bank.asOf)}. `
+                : ""}
+              Gifts are counted before PayPal’s fee; the fee is the processing line above.
+            </caption>
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {finance.categories.map((c) => (
+                <tr key={c.name}>
+                  <th scope="row">{c.name}</th>
+                  <td className="num">{usd2(c.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </Row>
+    </section>
   );
 }
 
+const LEVELS = [
+  {
+    price: 250,
+    name: "Pit Crew",
+    get: "Your name on our sponsor wall.",
+    cta: "Give $250 with PayPal",
+    href: paypalHref(250),
+  },
+  {
+    price: 1000,
+    name: "Co-Pilot",
+    get: "The wall, and your logo on the car.",
+    cta: "Give $1,000 with PayPal",
+    href: paypalHref(1000),
+  },
+  {
+    price: 5000,
+    name: "Title Partner",
+    get: "Talk to us.",
+    cta: "Email us",
+    href: `mailto:${CONTACT}`,
+  },
+];
+
 function DonatePage() {
   const finance = Route.useLoaderData();
-  const reached = SEASON_RAISED >= SEASON_GOAL;
-  const title = reached
-    ? `We passed our ${usd(SEASON_GOAL)} goal for this season.`
-    : `We are raising ${usd(SEASON_GOAL)} for this season.`;
-  const lead = reached
-    ? `${usd(SEASON_RAISED)} is in. Anything more goes to car two's boards and parts, a computer to train our models, and travel to the next competition. No one is paid.`
-    : `${usd(SEASON_RAISED)} is in. It pays for car two's boards and parts, a computer to train our models, and travel to the next competition. No one is paid.`;
 
   return (
     <>
       <Nav />
-      <main id="main" className="aa-page">
-        <PageHead title={title} lead={lead} meta={["EIN 88-3747265", "Tax-deductible"]} />
+      <main id="main">
+        <PageTop
+          title={
+            SEASON_MET ? (
+              "We made it."
+            ) : (
+              <>
+                We’re {usd(SEASON_LEFT)}
+                <Br />
+                short.
+              </>
+            )
+          }
+          lead={
+            SEASON_MET
+              ? `${usd(SEASON_RAISED)} of this season’s ${usd(SEASON_GOAL)} is in. Anything more goes to the car’s parts and the next trip. No one is paid.`
+              : `This season’s goal is ${usd(SEASON_GOAL)} and ${usd(SEASON_RAISED)} has come in. The rest will pay for the car’s remaining parts and the trip to the next race. No one is paid.`
+          }
+        />
 
-        <Row
-          id="give"
-          topic
-          band
-          sticky
-          title="Where it goes"
-          side={<FundraisingProgress compact />}
-        >
-          <GiveForm />
-          <h3 className="mt-12 aa-h3">Why it matters</h3>
-          {/* Team quote, verified Oct 2026: keep the words unchanged. */}
-          <p className="mt-2 aa-prose">
-            Last year a donor we'd never met covered our entry fee two days before the deadline. We
-            wouldn't have competed without it. So, yeah, this stuff really matters to us.
-          </p>
-        </Row>
+        <section id="give" className="aa-white donate">
+          <div className="aa-wrap aa-grid">
+            <GiveForm />
+            <figure className="quote">
+              {/* Team quote, verified Oct 2026: keep the words unchanged. */}
+              <blockquote>
+                “Last year a donor we’d never met covered our entry fee two days before the
+                deadline. We wouldn’t have competed without it. So, yeah, this stuff really matters
+                to us.”
+              </blockquote>
+            </figure>
+          </div>
+        </section>
 
-        <SpentSoFar finance={finance} />
-
-        <Row
-          title="Other ways to give"
-          meta={["IRS name: AtlasAutoware (one word)", "EIN 88-3747265", "Fairfax, VA"]}
-        >
-          <DefList
-            items={[
-              {
-                term: "Donor-advised fund",
-                body: (
-                  <>
-                    Recommend a grant from Fidelity Charitable, Schwab (DAFgiving360), Vanguard
-                    Charitable, or any other DAF. Search for AtlasAutoware or EIN 88-3747265.
-                  </>
-                ),
-              },
-              {
-                term: "Employer matching",
-                body: (
-                  <>
-                    Many employers double gifts through Benevity or YourCause. Look us up in your
-                    company's giving portal by EIN 88-3747265.
-                  </>
-                ),
-              },
-              {
-                term: "PayPal Giving Fund",
-                body: (
-                  <>
-                    We're on PayPal Giving Fund, so you can raise money for us on Facebook,
-                    Instagram, or GoFundMe. See{" "}
-                    <a href={PPGF} {...ext} className="aa-link">
-                      our Giving Fund page
-                    </a>
-                    .
-                  </>
-                ),
-              },
-              {
-                term: "Mail a check",
-                body: (
-                  <>
-                    {/* U+2011 non-breaking hyphen keeps "W-9" on one line. */}
-                    Payable to Atlas Autoware, 3920 Green Look Court, Fairfax, VA 22033-2725. Need a{" "}
-                    {"W\u20119"} or a receipt? Email{" "}
-                    <a href={`mailto:${CONTACT}`} className="aa-link">
-                      {CONTACT}
-                    </a>
-                    .
-                  </>
-                ),
-              },
-            ]}
+        <section id="sponsoring" className="aa-red levels">
+          <div className="aa-wrap levels__head">
+            <h2 className="aa-head">
+              Put your name
+              <Br />
+              on it.
+            </h2>
+          </div>
+          <img
+            className="levels__pic"
+            src={sideS}
+            srcSet={`${sideS} 1200w, ${sideL} 2400w`}
+            sizes="(max-width: 899px) 130vw, 72vw"
+            width={2400}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+            alt="Render of the car from its right side, nose to the right."
           />
-          <p className="mt-6 aa-prose">The state notice above applies to every way of giving.</p>
-        </Row>
+          <ul className="aa-wrap levels__list">
+            {LEVELS.map((l) => (
+              <li key={l.name}>
+                <p className="aa-name">{usd(l.price)}</p>
+                <h3 className="aa-sub">{l.name}</h3>
+                <p>{l.get}</p>
+                <p>
+                  <a
+                    href={l.href}
+                    className="aa-link aa-link--strong"
+                    {...(l.href.startsWith("http") ? EXT : {})}
+                  >
+                    {l.cta}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="aa-wrap aa-small aa-render">Render.</p>
+        </section>
 
-        <Row id="sponsoring" topic title="Sponsoring" meta={["W-9 and receipts on request"]}>
-          <SpecTable
-            stack
-            columns={["Level", "Amount", "You get", "How to give"]}
-            numericCols={[1]}
-            rows={[
-              [
-                "Pit Crew",
-                "$250",
-                "Your name on our sponsor wall",
-                <a
-                  key="pc"
-                  href={paypalHref(250)}
-                  {...ext}
-                  aria-label="Give $250 with PayPal"
-                  className="aa-link"
-                >
-                  PayPal
-                </a>,
-              ],
-              [
-                "Co-Pilot",
-                "$1,000",
-                "The wall and your logo on the car",
-                <a
-                  key="cp"
-                  href={paypalHref(1000)}
-                  {...ext}
-                  aria-label="Give $1,000 with PayPal"
-                  className="aa-link"
-                >
-                  PayPal
-                </a>,
-              ],
-              [
-                "Title Partner",
-                "$5,000",
-                "Talk to us",
-                <a key="tp" href={`mailto:${CONTACT}`} className="aa-link">
-                  Email us
-                </a>,
-              ],
-            ]}
-          />
-        </Row>
+        <Spent finance={finance} />
+
+        <section className="aa-sec aa-white aa-sec--tight">
+          <div className="aa-wrap">
+            <h2 className="aa-head">Other ways to give.</h2>
+            <dl className="papers ways">
+              <div>
+                <dt className="aa-sub">Donor-advised fund</dt>
+                <dd>
+                  Recommend a grant from Fidelity Charitable, Schwab (DAFgiving360), Vanguard
+                  Charitable, or any other DAF. Search for AtlasAutoware or EIN 88-3747265.
+                </dd>
+              </div>
+              <div>
+                <dt className="aa-sub">Employer matching</dt>
+                <dd>
+                  Many employers double gifts through Benevity or YourCause. Look us up in your
+                  company’s giving portal by EIN 88-3747265.
+                </dd>
+              </div>
+              <div>
+                <dt className="aa-sub">PayPal Giving Fund</dt>
+                <dd>
+                  We’re on PayPal Giving Fund, so you can raise money for us on Facebook, Instagram,
+                  or GoFundMe. See{" "}
+                  <a href={PPGF} {...EXT} className="aa-link">
+                    our Giving Fund page
+                  </a>
+                  .
+                </dd>
+              </div>
+              <div>
+                <dt className="aa-sub">Mail a check</dt>
+                <dd>
+                  {/* U+2011 non-breaking hyphen keeps "W-9" on one line. */}
+                  Payable to Atlas Autoware, 3920 Green Look Court, Fairfax, VA 22033-2725. Need a{" "}
+                  {"W\u20119"} or a receipt? Email{" "}
+                  <a href={`mailto:${CONTACT}`} className="aa-link">
+                    {CONTACT}
+                  </a>
+                  .
+                </dd>
+              </div>
+            </dl>
+            <p className="ways__note">The state notice above applies to every way of giving.</p>
+          </div>
+        </section>
 
         <SponsorWall showCta={false} />
       </main>

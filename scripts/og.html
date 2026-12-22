@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- The link-preview picture, 1200 by 630. scripts/og.mjs turns it into public/og.jpg. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        position: relative;
+        background: #dc2626;
+        color: #fff;
+        font-family: Archivo, sans-serif;
+      }
+      img {
+        position: absolute;
+        width: 1190px;
+        left: 5px;
+        bottom: -70px;
+      }
+      h1 {
+        position: absolute;
+        left: 60px;
+        top: 48px;
+        margin: 0;
+        font-size: 84px;
+        line-height: 1;
+        font-weight: 800;
+        font-stretch: 125%;
+        letter-spacing: -0.025em;
+      }
+      p {
+        position: absolute;
+        left: 64px;
+        top: 144px;
+        margin: 0;
+        font-size: 30px;
+        line-height: 38px;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="../src/assets/car/hero-2400.webp" alt="" />
+    <h1>Atlas Autoware</h1>
+    <p>A self-driving race car, one tenth the size, built by students.</p>
+  </body>
+</html>
