@@ -55,6 +55,11 @@ const PUBLISHED: Person[] = [
     yes: "Said yes, with a parent's OK where needed; confirmed to us December 21, 2026.",
   },
   {
+    name: "Michael Yaroschuk",
+    does: "Leads computer science.",
+    yes: "Said yes; confirmed to us December 21, 2026.",
+  },
+  {
     name: "Tobias Lee-Trusdell",
     does: "Outreach. Sponsors and letters.",
     yes: "Said yes, with a parent's OK where needed; confirmed to us December 21, 2026.",
