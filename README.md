@@ -47,6 +47,10 @@ Everything in `src/assets/car/` is a render of our own Blender model, apart from
 lidar and camera drawn in). The pages say which is which: keep that when you change them. The lidar
 and camera are placed roughly, from photos taken in September 2026.
 
+`next-*` (the rebuild on /car-v2) comes from the design repo: `share/render_web.py` in
+[AtlasAutoware/car1v2](https://github.com/AtlasAutoware/car1v2). Save its picture as `next-l.webp` (1400 px wide) and
+`next-s.webp` (700 px).
+
 Flat red in the pictures is transparent, so the page's own red (`#dc2626`) shows through.
 
 ## Link preview

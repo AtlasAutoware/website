@@ -25,14 +25,15 @@ export const Route = createFileRoute("/car-v2")({
   component: RebuildPage,
 });
 
-// From the design files, November 2026.
+// From the design files, November 2026. The lidar and camera were settled in December.
 const PARTS: [string, string][] = [
   ["Chassis", "Traxxas Slash 4x4"],
   ["Motor", "Holmes Hobbies Puller Pro 540, 2200 kV"],
   ["Servo", "INJORA INJS235"],
   ["Motor controller", "Flipsky FSESC, running VESC firmware"],
   ["Computer", "Jetson Orin Nano on NVIDIA’s developer-kit carrier"],
-  ["Lidar and camera", "Slamtec RPLIDAR C1 and Luxonis OAK-D Pro, moved over from today’s car"],
+  ["Lidar", "SICK TiM561, donated by SICK"],
+  ["Camera", "LUCID Triton, donated by LUCID Vision Labs, with a lens from Edmund Optics"],
   ["Battery", "One 4S LiPo behind a smart BMS and a 100 A fuse"],
   ["Printed parts", "PETG-CF, printed on a Bambu Lab P1S"],
 ];
@@ -69,12 +70,12 @@ function RebuildPage() {
             b={{
               small: nextS,
               large: nextL,
-              alt: "Render of the rebuild from the same angle: a black printed deck with side pods, a cover over the computer, the lidar low in the nose and the camera on an arch above it.",
+              alt: "Render of the rebuild from the same angle: a black printed deck with side pods, a cover over the computer, a grey and black SICK lidar low in the nose, a LUCID camera on an arch above it, and the motor lying along the chassis under the deck.",
             }}
           />
           <p className="aa-wrap aa-small turn__note">
             Left: today’s car, with the lidar and camera drawn in. Right: the rebuild, from our
-            design files, without its battery and cables. Both are renders.
+            design files, without its battery and most of its cables. Both are renders.
           </p>
         </section>
 
@@ -133,11 +134,6 @@ function RebuildPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="list__more">
-                The SICK TiM561 lidar that SICK donated and the LUCID Triton camera that LUCID
-                Vision Labs donated are kept for a later upgrade. Their mounts use the same holes,
-                so they can be swapped in later.
-              </p>
             </div>
           </div>
         </section>
