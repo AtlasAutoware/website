@@ -11,7 +11,6 @@ import { type ReactNode } from "react";
 
 import archivo from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import { Footer } from "@/components/Footer";
-import { LIGHTS_SCRIPT } from "@/components/home/Hero";
 import { Nav } from "@/components/Nav";
 import { SITE_URL } from "@/lib/meta";
 import appCss from "../styles.css?url";
@@ -105,8 +104,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Decides before the first paint whether the home page starts with the lights off. */}
-        <script dangerouslySetInnerHTML={{ __html: LIGHTS_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
