@@ -74,6 +74,7 @@ Workspace (moved from Notion)" > "Databases (Sheets)"): "Transactions (spending 
 
 1. In Transactions, take the rows with Direction `Out`, without the categories Donation and
    Cancelled order. Add up Amount for each Category and drop the minus sign.
+   Take off refunds: rows with Direction `In` in those same categories.
 2. Put the sums into `FINANCE`, largest first. "Training computer" is shown as "Parts for the
    training computer", "Payment fees" as "Payment processing fees", "Not yet categorized" as
    "Other". The page adds up the total itself.

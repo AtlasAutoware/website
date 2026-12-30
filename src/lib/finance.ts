@@ -18,14 +18,13 @@ export type FinanceSummary = {
 
 export const FINANCE: FinanceSummary = {
   since: "2026-07-20",
-  through: "2026-12-17",
+  through: "2026-12-24",
   categories: [
-    { name: "Parts for the training computer", amount: 4951.13 },
+    { name: "Parts for the training computer", amount: 5156.82 },
     { name: "Car parts and repairs", amount: 880.59 },
     { name: "Other", amount: 401.63 },
     { name: "Payment processing fees", amount: 88.68 },
     { name: "Software and services", amount: 67.06 },
-    { name: "Program fee", amount: 50 },
   ],
   balances: [{ account: "Bank checking (U.S. Bank)", balance: 1863.41, asOf: "2026-11-09" }],
 };
