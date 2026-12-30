@@ -46,9 +46,9 @@ export type EventsFeed = {
 };
 
 const ROOM = "TJHSST Room 202 (Computer Systems Lab), 6560 Braddock Rd, Alexandria, VA 22312";
-const TALK = "TJ Self-Driving Cars, Wednesday 8B. Open to all TJ students; sign up on Ion.";
+const TALK = "TJ Self-Driving Cars, Wednesday 8B. For club members; sign up on Ion.";
 const SPRING =
-  "TJ Self-Driving Cars, Wednesday 8B. Tentative until the club is scheduled in Ion. Open to all TJ students.";
+  "TJ Self-Driving Cars, Wednesday 8B. Tentative until the club is scheduled in Ion. For club members.";
 
 /** 8B talks run 3:20 to 4:00 PM Eastern, which is 20:20 to 21:00 UTC in winter. */
 const talk = (day: string, title: string, tentative = false): CalendarEvent => ({

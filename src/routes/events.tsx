@@ -61,7 +61,7 @@ function NextUp({ event }: { event: CalendarEvent }) {
         <>
           {plainTitle(event)}. {timeLabel(event)}
           {event.location ? `, ${place(event.location)}` : ""}.
-          {/8B/.test(event.description + event.title) ? " Open to every TJ student." : ""}
+          {/8B/.test(event.description + event.title) ? " For club members." : ""}
           {event.tentative ? " Tentative until the club is scheduled in Ion." : ""}
         </>
       }
