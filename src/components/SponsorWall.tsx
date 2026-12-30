@@ -219,6 +219,11 @@ const sponsorGroups: SponsorGroup[] = [
         href: "https://www.giuliani.com/",
       },
       {
+        // Family foundation: $250 gift by check, deposited 21 December 2026. Added 30 December 2026.
+        // No logo or website known, so the name is set in type and is not a link.
+        name: "Smart Life Family Foundation",
+      },
+      {
         name: "LUCID Vision Labs",
         logo: lucidLogo,
         href: "https://thinklucid.com/",
