@@ -1,22 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
 import { useState, type MouseEvent } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Br, PageTop } from "@/components/PageTop";
 import { SponsorWall } from "@/components/SponsorWall";
 import { CONTACT_EMAIL, pageHead } from "@/lib/meta";
-import { loadFinance, usDate, usd2, type FinanceSummary } from "@/lib/finance";
-import { runtimeSecret } from "@/lib/runtime-env";
+import { FINANCE, totalSpent, usDate, usd2 } from "@/lib/finance";
 import { SEASON_GOAL, SEASON_LEFT, SEASON_MET, SEASON_RAISED, usd } from "@/lib/season";
 import { EXT } from "@/lib/site";
 import sideL from "@/assets/car/side-l.webp";
 import sideS from "@/assets/car/side-s.webp";
-
-/** Reads the Spending dashboard in Notion on the server; never throws (falls back to the snapshot). */
-const getFinance = createServerFn({ method: "GET" }).handler(async () =>
-  loadFinance(runtimeSecret("NOTION_TOKEN")),
-);
 
 export const Route = createFileRoute("/donate")({
   head: () =>
@@ -25,8 +18,6 @@ export const Route = createFileRoute("/donate")({
       title: "Donate to Atlas Autoware",
       description: "PayPal, donor-advised fund, employer match or check. EIN 88-3747265.",
     }),
-  loader: () => getFinance(),
-  staleTime: 5 * 60 * 1000,
   component: DonatePage,
 });
 
@@ -149,9 +140,10 @@ function GiveForm() {
   );
 }
 
-/* ---------- Where it has gone: live from the Spending dashboard in Notion ---------- */
+/* ---------- Where it has gone: the figures are in src/lib/finance.ts ---------- */
 
-function Spent({ finance }: { finance: FinanceSummary }) {
+function Spent() {
+  const finance = FINANCE;
   const bank = finance.balances[0];
   return (
     <section className="aa-sec aa-white">
@@ -163,8 +155,8 @@ function Spent({ finance }: { finance: FinanceSummary }) {
         </h2>
         <div>
           <p>
-            Spent from {usDate(finance.since)} to {usDate(finance.through)}: {usd2(finance.total)}.
-            {finance.live ? " This table is read live from our books." : " This is from our books."}
+            Spent from {usDate(finance.since)} to {usDate(finance.through)}:{" "}
+            {usd2(totalSpent(finance))}. This is from our books.
           </p>
           <table className="aa-table spent">
             <caption>
@@ -219,8 +211,6 @@ const LEVELS = [
 ];
 
 function DonatePage() {
-  const finance = Route.useLoaderData();
-
   return (
     <>
       <Nav />
@@ -298,7 +288,7 @@ function DonatePage() {
           <p className="aa-wrap aa-small aa-render">Render.</p>
         </section>
 
-        <Spent finance={finance} />
+        <Spent />
 
         <section className="aa-sec aa-white aa-sec--tight">
           <div className="aa-wrap">

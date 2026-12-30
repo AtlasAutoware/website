@@ -68,11 +68,14 @@ CHROMIUM_PATH=/path/to/chrome node scripts/og.mjs   # or use a Chromium you alre
 
 ## The "Spent so far" figures on /donate
 
-They are read live from the Spending dashboard in Notion (Operations > Spending dashboard), by the
-server function in `src/routes/donate.tsx` through `src/lib/finance.ts`: money out summed by
-Category from the Transactions data source, and any Balances row with "Show on website" ticked.
-Results are cached in the Worker for 15 minutes, and only category totals and the balance leave
-Notion. The Worker reads the secret `NOTION_TOKEN` (an internal Notion integration with read
-access to that page; set it under the Worker's Settings > Variables and Secrets). Without the
-secret, or when Notion cannot be reached, the page shows `SNAPSHOT` from `src/lib/finance.ts`;
-refresh that snapshot by hand if the live feed is off for long.
+They stand in `src/lib/finance.ts`, typed in from two Google Sheets in the club's Drive ("Atlas
+Workspace (moved from Notion)" > "Databases (Sheets)"): "Transactions (spending dashboard)" and
+"Balances". To bring them up to date:
+
+1. In Transactions, take the rows with Direction `Out`, without the categories Donation and
+   Cancelled order. Add up Amount for each Category and drop the minus sign.
+2. Put the sums into `FINANCE`, largest first. "Training computer" is shown as "Parts for the
+   training computer", "Payment fees" as "Payment processing fees", "Not yet categorized" as
+   "Other". The page adds up the total itself.
+3. Set `through` to the date of the newest of those rows, and the balance from the Balances row
+   with "Show on website" on Yes.
