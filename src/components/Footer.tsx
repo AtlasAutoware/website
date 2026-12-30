@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mark } from "@/components/Mark";
 import { CONTACT_EMAIL } from "@/lib/meta";
-import { GITHUB_URL, JOIN_URL, LINKEDIN_URL } from "@/lib/site";
+import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -49,9 +49,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <a href={JOIN_URL} rel="noopener noreferrer">
-                Join the team
-              </a>
+              <Link to="/join">Joining</Link>
             </li>
             <li>
               <a href={GITHUB_URL} rel="noopener noreferrer">

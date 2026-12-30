@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { JOIN_URL } from "@/lib/site";
 import still1200 from "@/assets/car/hero-1200.webp";
 import still1600 from "@/assets/car/hero-1600.webp";
 import still2400 from "@/assets/car/hero-2400.webp";
@@ -33,9 +32,9 @@ export function Hero() {
             <Link to="/donate" hash="sponsoring" className="aa-btn">
               Sponsor the car
             </Link>
-            <a href={JOIN_URL} className="aa-link aa-link--strong" rel="noopener noreferrer">
-              Join the team
-            </a>
+            <Link to="/team" className="aa-link aa-link--strong">
+              Meet the team
+            </Link>
           </div>
         </div>
         <p className="aa-small hero__note">This is a render. The real one is further down.</p>

@@ -1,5 +1,5 @@
+import { Link } from "@tanstack/react-router";
 import { Br } from "@/components/PageTop";
-import { JOIN_URL } from "@/lib/site";
 import closeL from "@/assets/car/close-up-l.webp";
 import closeS from "@/assets/car/close-up-s.webp";
 
@@ -8,20 +8,18 @@ export function Join() {
     <section className="join aa-white">
       <div className="join__text">
         <h2 className="aa-head">
-          Any TJ
+          We’re full
           <Br />
-          student
-          <Br />
-          can join.
+          right now.
         </h2>
         <p className="aa-lead">
-          Wednesdays, 8th period, B block. There are about 20 of us, nobody is paid, and older
-          members teach newer ones.
+          There are about 20 of us, nobody is paid, and older members teach newer ones. We can’t
+          take more people at the moment.
         </p>
         <p>
-          <a href={JOIN_URL} className="aa-btn" rel="noopener noreferrer">
-            Join the team
-          </a>
+          <Link to="/join" className="aa-btn">
+            About joining
+          </Link>
         </p>
       </div>
       <img

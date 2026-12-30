@@ -1,6 +1,4 @@
 /** Links used in more than one place. */
-export const JOIN_URL =
-  "https://atlasautoware.notion.site/Atlas-Autoware-Join-the-Team-40052980035081a59f65e760824601e8";
 export const GITHUB_URL = "https://github.com/AtlasAutoware";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/100594298/";
 export const PHONE = "703-357-3347";

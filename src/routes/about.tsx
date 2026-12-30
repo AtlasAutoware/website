@@ -4,15 +4,14 @@ import { Nav } from "@/components/Nav";
 import { OrgChart } from "@/components/OrgChart";
 import { Br, PageTop } from "@/components/PageTop";
 import { CONTACT_EMAIL, pageHead } from "@/lib/meta";
-import { EXT, GITHUB_URL, JOIN_URL, LINKEDIN_URL, PHONE, PHONE_HREF, PRESIDENT } from "@/lib/site";
+import { EXT, GITHUB_URL, LINKEDIN_URL, PHONE, PHONE_HREF, PRESIDENT } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead({
       path: "/about",
       title: "About Atlas Autoware",
-      description:
-        "Who runs it, how it connects to TJHSST, what has happened so far and how to join.",
+      description: "Who runs it, how it connects to TJHSST and what has happened so far.",
     }),
   component: AboutPage,
 });
@@ -77,10 +76,10 @@ function AboutPage() {
                 TJHSST.
               </p>
               <p>
-                The club is{" "}
-                <a href={JOIN_URL} className="aa-link" rel="noopener noreferrer">
-                  open to any TJHSST student
-                </a>
+                The club is for TJHSST students, and it is{" "}
+                <Link to="/join" className="aa-link">
+                  full right now
+                </Link>
                 . There is no permanent loop track at school yet, so we plan our track work at a
                 George Mason University lab.
               </p>

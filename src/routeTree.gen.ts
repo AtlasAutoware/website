@@ -15,6 +15,7 @@ import { Route as CarV2RouteImport } from './routes/car-v2'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as HomeRouteImport } from './routes/home'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as NondiscriminationRouteImport } from './routes/nondiscrimination'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReservesRouteImport } from './routes/reserves'
@@ -51,6 +52,11 @@ const HomeRoute = HomeRouteImport.update({
   path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NondiscriminationRoute = NondiscriminationRouteImport.update({
   id: '/nondiscrimination',
   path: '/nondiscrimination',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/donate': typeof DonateRoute
   '/events': typeof EventsRoute
   '/home': typeof HomeRoute
+  '/join': typeof JoinRoute
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
   '/reserves': typeof ReservesRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/donate': typeof DonateRoute
   '/events': typeof EventsRoute
   '/home': typeof HomeRoute
+  '/join': typeof JoinRoute
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
   '/reserves': typeof ReservesRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/donate': typeof DonateRoute
   '/events': typeof EventsRoute
   '/home': typeof HomeRoute
+  '/join': typeof JoinRoute
   '/nondiscrimination': typeof NondiscriminationRoute
   '/privacy': typeof PrivacyRoute
   '/reserves': typeof ReservesRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/donate'
     | '/events'
     | '/home'
+    | '/join'
     | '/nondiscrimination'
     | '/privacy'
     | '/reserves'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/donate'
     | '/events'
     | '/home'
+    | '/join'
     | '/nondiscrimination'
     | '/privacy'
     | '/reserves'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/donate'
     | '/events'
     | '/home'
+    | '/join'
     | '/nondiscrimination'
     | '/privacy'
     | '/reserves'
@@ -166,6 +178,7 @@ export interface RootRouteChildren {
   DonateRoute: typeof DonateRoute
   EventsRoute: typeof EventsRoute
   HomeRoute: typeof HomeRoute
+  JoinRoute: typeof JoinRoute
   NondiscriminationRoute: typeof NondiscriminationRoute
   PrivacyRoute: typeof PrivacyRoute
   ReservesRoute: typeof ReservesRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nondiscrimination': {
       id: '/nondiscrimination'
       path: '/nondiscrimination'
@@ -262,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   DonateRoute: DonateRoute,
   EventsRoute: EventsRoute,
   HomeRoute: HomeRoute,
+  JoinRoute: JoinRoute,
   NondiscriminationRoute: NondiscriminationRoute,
   PrivacyRoute: PrivacyRoute,
   ReservesRoute: ReservesRoute,

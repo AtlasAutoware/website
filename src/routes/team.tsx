@@ -5,7 +5,6 @@ import { Nav } from "@/components/Nav";
 import { PageTop } from "@/components/PageTop";
 import { YourName } from "@/components/YourName";
 import { CONTACT_EMAIL, pageHead } from "@/lib/meta";
-import { JOIN_URL } from "@/lib/site";
 import { DECALS, GRADUATED } from "@/lib/team";
 
 export const Route = createFileRoute("/team")({
@@ -13,8 +12,7 @@ export const Route = createFileRoute("/team")({
     pageHead({
       path: "/team",
       title: "The team: about 20 students, and nobody is paid",
-      description:
-        "Who builds the car and what each of them does. Any TJHSST student can join, on Wednesdays, 8th period, B block.",
+      description: "Who builds the car and what each of them does.",
     }),
   component: TeamPage,
 });
@@ -98,10 +96,10 @@ function TeamPage() {
 
         <section className="aa-red yourname">
           <YourName>
-            <p className="aa-lead">Any TJ student can join. Wednesdays, 8th period, B block.</p>
-            <a href={JOIN_URL} className="aa-btn" rel="noopener noreferrer">
-              Join the team
-            </a>
+            <p className="aa-lead">We’re full right now and can’t take more people.</p>
+            <Link to="/join" className="aa-btn">
+              About joining
+            </Link>
           </YourName>
         </section>
       </main>
