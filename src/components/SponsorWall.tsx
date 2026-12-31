@@ -285,6 +285,20 @@ const sponsorGroups: SponsorGroup[] = [
         hardware: true,
         darkPanel: true,
       },
+      {
+        // Donated a FURNO 700 heat gun, fall 2026. Added 31 December 2026; no logo file yet, so the
+        // name is set in type.
+        name: "Wagner SprayTech",
+        href: "https://www.wagnerspraytech.com/",
+        hardware: true,
+      },
+      {
+        // Donated a RackMate T1 rack and two shelves for the training computers, fall 2026. Added
+        // 31 December 2026; no logo file yet, so the name is set in type.
+        name: "DeskPi",
+        href: "https://deskpi.com/",
+        hardware: true,
+      },
     ],
   },
   {
